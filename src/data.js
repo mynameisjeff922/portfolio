@@ -141,7 +141,7 @@ export const otherExperience = [
     key: 'apps',
     label: 'Software & web apps',
     title: 'From Power BI to the web.',
-    text: 'Power BI reports, rebuilt for the web. At ROMTech I retired Power BI pages as their web versions went live, archiving each one first. Summit Gear Co. is an 8-page Power BI-style sales report built in Next.js on SQL Server, with SQL views as the semantic model and URL-synced slicers. My personal finance tracker is a full-stack Next.js and Supabase app with 160+ commits and 66 merged pull requests. Built with Claude Code.',
+    text: 'Power BI reports, rebuilt for the web. At ROMTech I retired Power BI pages as their web versions went live, archiving each one first. An 8-page retail sales report built in Next.js on SQL Server, with SQL views as the data model and URL-synced slicers, stands in for client reports I can’t share. My personal finance tracker is a full-stack Next.js and Supabase app with 160+ commits and 66 merged pull requests. Built with Claude Code.',
     tools: [
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'React', icon: 'react' },

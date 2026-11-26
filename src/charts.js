@@ -555,14 +555,14 @@ const KPIS = {
 };
 
 export const LAYOUTS = {
-  exec: { title: 'Executive Overview', sub: 'Summit Gear Co. · Sales', kpis: 'retail', rows: [[0.43, [[0.64, 'line', 'Revenue trend', 'This year vs last year', { n: 22 }], [0.36, 'donut', 'Channel mix', 'Share of revenue']]], [0.37, [[0.5, 'hbars', 'Revenue vs target by store'], [0.5, 'table', 'Top products']]]] },
-  stores: { title: 'Stores & Regions', sub: 'Summit Gear Co. · Attainment', kpis: 'retail', rows: [[0.8, [[0.5, 'hbars', 'Attainment by store', 'vs monthly target', { n: 10 }], [0.5, 'stack', [[0.45, 'gauge', 'Overall attainment'], [0.55, 'map', 'Sales by region']]]]]] },
+  exec: { title: 'Executive Overview', sub: 'Retail · Sales', kpis: 'retail', rows: [[0.43, [[0.64, 'line', 'Revenue trend', 'This year vs last year', { n: 22 }], [0.36, 'donut', 'Channel mix', 'Share of revenue']]], [0.37, [[0.5, 'hbars', 'Revenue vs target by store'], [0.5, 'table', 'Top products']]]] },
+  stores: { title: 'Stores & Regions', sub: 'Retail · Attainment', kpis: 'retail', rows: [[0.8, [[0.5, 'hbars', 'Attainment by store', 'vs monthly target', { n: 10 }], [0.5, 'stack', [[0.45, 'gauge', 'Overall attainment'], [0.55, 'map', 'Sales by region']]]]]] },
   finance: { title: 'Finance P&L', sub: 'FY2026 · Monthly pack', kpis: 'finance', rows: [[0.42, [[0.5, 'waterfall', 'Profit bridge', 'FY2026, $k'], [0.5, 'forecast', 'Revenue forecast', 'Next 8 months']]], [0.38, [[1, 'matrix', 'Revenue by region × month']]]] },
   marketing: { title: 'Marketing Funnel', sub: 'All channels · Last 12 months', kpis: 'marketing', rows: [[0.42, [[0.36, 'funnel', 'Conversion funnel'], [0.64, 'area', 'Traffic mix', 'Share of sessions']]], [0.38, [[0.5, 'scatter', 'Spend vs return', 'By campaign'], [0.5, 'columns', 'Leads by month', '', { two: true }]]]] },
   ops: { title: 'Inventory & Supply', sub: '3 warehouses · Live', kpis: 'ops', rows: [[0.42, [[0.66, 'heatmap', 'Picks by weekday & hour'], [0.34, 'gauge', 'Fill rate', '', { value: 0.94 }]]], [0.38, [[0.5, 'stacked', 'Units shipped by warehouse'], [0.5, 'table', 'Low stock', '', { cols: ['SKU', 'On hand', 'Cover', 'vs LW'] }]]]] },
   cohort: { title: 'Customer Cohorts', sub: 'Loyalty & retention', kpis: 'retail', rows: [[0.5, [[0.64, 'cohort', 'Monthly cohort retention'], [0.36, 'donut', 'Customers by tier', '', { labels: ['Gold', 'Silver', 'Bronze', 'New'] }]]], [0.3, [[1, 'area', 'New vs returning', 'Share of orders']]]] },
   trends: { title: 'Sales Trends', sub: 'Weekly · This year vs last year', kpis: 'retail', rows: [[0.45, [[1, 'line', 'Weekly revenue', 'This year vs last year', { n: 40 }]]], [0.35, [[0.5, 'columns', 'Monthly orders', '', { two: true }], [0.5, 'heatmap', 'Seasonality', 'Orders by day & hour']]]] },
-  returns: { title: 'Returns Analysis', sub: 'Summit Gear Co. · Returns', kpis: 'returns', rows: [[0.42, [[0.38, 'hbars', 'Return rate by category', '', { names: CATS, target: false }], [0.62, 'pareto', 'Top return reasons']]], [0.38, [[1, 'table', 'Returns by product']]]] },
+  returns: { title: 'Returns Analysis', sub: 'Retail · Returns', kpis: 'returns', rows: [[0.42, [[0.38, 'hbars', 'Return rate by category', '', { names: CATS, target: false }], [0.62, 'pareto', 'Top return reasons']]], [0.38, [[1, 'table', 'Returns by product']]]] },
   hr: { title: 'HR Headcount', sub: 'People analytics', kpis: 'hr', rows: [[0.42, [[0.34, 'donut', 'Headcount by dept', '', { labels: ['Retail', 'Ops', 'Office', 'Online'] }], [0.66, 'columns', 'Hires vs leavers', '', { two: true }]]], [0.38, [[0.5, 'treemap', 'Cost by department'], [0.5, 'table', 'Team overview', '', { names: ['Retail floor', 'Warehouse', 'Customer care', 'E-commerce', 'Finance', 'Marketing', 'People'], cols: ['Team', 'People', 'Cost', 'vs LY'] }]]]] },
   promo: { title: 'Promotions Impact', sub: 'Campaign uplift', kpis: 'marketing', rows: [[0.42, [[0.64, 'columns', 'Sales during vs outside promotions', '', { two: true }], [0.36, 'funnel', 'Promo funnel']]], [0.38, [[0.5, 'line', 'Discount cost', '', { single: true }], [0.5, 'scatter', 'Discount vs uplift']]]] },
 };
@@ -624,7 +624,7 @@ export function chartSVG(kind, title, themeKey = 'midnight', { W = 800, H = 500,
   const c = { t, r: rng(seed ?? hash(kind + title)) };
   let s = R(0, 0, W, H, t.bg);
   s += T(32, 50, title, { size: 22, fill: t.ink, w: 600, ls: -0.5 });
-  s += T(32, 72, 'Summit Gear Co. · FY2026', { size: 12, fill: t.muted });
+  s += T(32, 72, 'Retail sales · FY2026', { size: 12, fill: t.muted });
   // legend chips
   const leg = ['This year', 'Last year'];
   let lx = W - 32;

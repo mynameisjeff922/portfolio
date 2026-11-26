@@ -210,9 +210,10 @@ html.booted .bar { transform: scaleY(1); transition: transform 1.8s var(--ease) 
   box-shadow: 0 0 0 1px rgba(26, 140, 255, 0.25), 0 0 60px rgba(26, 140, 255, 0.45), 0 40px 120px rgba(0, 0, 0, 0.6);
 }
 .hold-view.is-slide canvas { width: min(94vw, 144vh); height: auto; aspect-ratio: 16 / 10; background: #0d121c; }
-.portrait-media img { width: 100%; height: 100%; object-fit: cover; }
-/* hover: the whole photo card eases back slightly (no zoom on the photo itself) */
-.portrait:hover { scale: 0.97; }
+.portrait-media { overflow: hidden; }
+/* hover: the photo zooms in gently inside a frame that stays still */
+.portrait-media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); transition: transform 1.1s var(--ease); }
+.portrait:hover .portrait-media img { transform: scale(1.06); }
 .ph {
   position: absolute; inset: 0; overflow: hidden;
   background:
@@ -266,7 +267,7 @@ html.js.booted [data-hero] {
 }
 html.booted [data-hero='0'] { transition-delay: 0.15s; }
 html.booted [data-hero='1'] {
-  transition: opacity 1.2s var(--ease) 0.1s, transform 1.4s var(--ease) 0.1s, filter 1.2s var(--ease) 0.1s, scale 0.8s var(--ease) 0s;
+  transition: opacity 1.2s var(--ease) 0.1s, transform 1.4s var(--ease) 0.1s, filter 1.2s var(--ease) 0.1s;
 }
 html.booted [data-hero='2'] { transition-delay: 0.28s; }
 html.booted [data-hero='3'] { transition-delay: 0.38s; }
@@ -340,11 +341,11 @@ html.booted .editor { opacity: 1; transform: none; transition: opacity 1.2s var(
 }
 .ed-track {
   position: absolute; top: 0; bottom: 60px; left: 0; display: flex; align-items: center; gap: 18px; width: 100%;
-  transition: transform 1.1s var(--ease); will-change: transform;
+  will-change: transform; /* moved every frame by the loop in editor.js */
 }
 .ed-slide {
-  flex: 0 0 84%; aspect-ratio: 16 / 10; max-height: calc(100% - 28px); border-radius: 10px; overflow: hidden; position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0.38; transition: opacity 0.9s var(--ease);
+  flex: 0 0 72%; aspect-ratio: 16 / 10; max-height: calc(100% - 28px); border-radius: 10px; overflow: hidden; position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); opacity: 0.38;
 }
 .ed-slide.on { opacity: 1; }
 .ed-slide svg { width: 100%; height: 100%; }
@@ -749,7 +750,7 @@ html.js [data-reveal].is-in {
   .ed-body { grid-template-columns: 1fr; height: auto; }
   .ed-canvas { aspect-ratio: 4 / 3.2; }
   .ed-track { bottom: 52px; }
-  .ed-slide { flex-basis: 90%; }
+  .ed-slide { flex-basis: 82%; }
   .ed-tools span { width: 26px; height: 26px; }
   .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .tool { justify-content: flex-start; font-size: 15.5px; }

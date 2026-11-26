@@ -170,7 +170,9 @@ $('[data-rev-stats]').innerHTML = reviewStats
           <p class="eyebrow mono">${x.label}</p>
           <h3>${x.title}</h3>
           <p class="more-text">${x.text}</p>
-          <ul class="chips">${x.tools.map((t) => `<li>${icon(t.icon)}${t.name}</li>`).join('')}</ul>
+          <ul class="chips">${x.tools.map((t) => (t.href
+            ? `<li><a href="${t.href}" target="_blank" rel="noopener">${icon(t.icon)}${t.name}${icon('arrow', 'arrow')}</a></li>`
+            : `<li>${icon(t.icon)}${t.name}</li>`)).join('')}</ul>
         </div>
       </article>`)
     .join('');

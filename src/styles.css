@@ -591,6 +591,8 @@ html.booted .editor { opacity: 1; transform: none; transition: opacity 1.2s var(
   border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.86); font-size: 13.5px;
 }
 .chips .ico { width: 15px; height: 15px; }
+.chips a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.chips a .arrow { width: 12px; height: 12px; opacity: 0.6; }
 
 /* apps: code + live output */
 .vz-app { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }

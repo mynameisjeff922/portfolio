@@ -26,16 +26,16 @@ export const socials = [
 
 /* Tool strip under the hero. `icon` keys live in src/icons.js */
 export const tools = [
-  { name: 'Next.js', icon: 'nextjs' },
   { name: 'Power BI', icon: 'powerbi' },
-  { name: 'Excel', icon: 'excel' },
-  { name: 'Google Sheets', icon: 'sheets' },
   { name: 'SQL Server', icon: 'sqlserver' },
   { name: 'Power Query', icon: 'powerquery' },
+  { name: 'Excel', icon: 'excel' },
+  { name: 'Google Sheets', icon: 'sheets' },
   { name: 'Azure DevOps', icon: 'azuredevops' },
+  { name: 'Next.js', icon: 'nextjs' },
+  { name: 'Power Automate', icon: 'powerautomate' },
   { name: 'Looker Studio', icon: 'looker' },
   { name: 'Claude', icon: 'claude' },
-  { name: 'Analytics', icon: 'analytics' },
 ];
 
 /* Headline numbers shown in the Background section. */
@@ -147,7 +147,7 @@ export const otherExperience = [
     key: 'apps',
     label: 'Software & web apps',
     title: 'From Power BI to the web.',
-    text: 'Reports rebuilt as web apps — no per-viewer licences, no visual limits. Summit Gear Co. is an 8-page Power BI-style sales report rebuilt in Next.js on SQL Server (SQL views as the semantic model, URL-synced slicers); my personal finance tracker is a full-stack web app with 160+ commits. Built with agentic coding in Claude Code.',
+    text: 'Power BI reports, rebuilt for the web. At ROMTech I retired Power BI pages as their web versions went live, archiving each one first. Summit Gear Co. is an 8-page Power BI-style sales report built in Next.js on SQL Server, with SQL views as the semantic model and URL-synced slicers. My personal finance tracker is a full-stack Next.js and Supabase app with 160+ commits and 66 merged pull requests. Built with Claude Code.',
     tools: [
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'React', icon: 'react' },
@@ -160,7 +160,7 @@ export const otherExperience = [
     key: 'automation',
     label: 'Automation',
     title: 'Workflows that run themselves.',
-    text: 'A Power Automate flow posting delivery metrics to a REST API, a SharePoint override sheet that replaced hard-coded DAX, and Apps Script + Make.com pipelines that cleaned real-estate data on arrival.',
+    text: 'Power Automate flows for a CRM with no API: its exports arrive by email, which triggers the flow to clean and organise the data and send it to the reporting graphs in Metapulse. Also a SharePoint override sheet that replaced hard-coded DAX, Apps Script and Make.com pipelines that cleaned real-estate data on arrival, and automated tax-report preparation in a part-time operations role.',
     tools: [
       { name: 'Power Automate', icon: 'powerautomate' },
       { name: 'Make.com', icon: 'make' },
@@ -236,7 +236,7 @@ export const footerColumns = [
       { label: 'Power BI dashboards', href: '#work' },
       { label: 'Power BI → web migration', href: '#more' },
       { label: 'Web reports & dashboards', href: '#more' },
-      { label: 'Power BI, DAX & SQL', href: '#work' },
+      { label: 'SQL queries & data models', href: '#work' },
       { label: 'Excel & Google Sheets automation', href: '#work' },
       { label: 'Data cleaning & KPIs', href: '#work' },
     ],

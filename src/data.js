@@ -75,19 +75,13 @@ export const experience = [
     text: 'Worked with the CFO to build quarterly sales and financial reports comparing results with previous years and with targets. Tracked distributor depletions and account activity in Excel and Power Query dashboards that helped lift account engagement by 15%.',
   },
   {
-    when: 'Sep 2023 — Apr 2025',
+    when: 'Sep 2023 — Dec 2025',
     role: 'Data & Operations Assistant',
-    org: 'Evenings Delight · US business · Part-time · Remote',
-    text: 'Kept product prices and details up to date in NetSuite, and prepared the tax reports, then automated their preparation.',
+    org: 'Evenings Delight · Florida business · Part-time · Remote',
+    text: 'Prepared the monthly Florida sales tax reports from NetSuite exports for four accounts: removed duplicated taxable amounts, separated exempt, state and county-surtax sales, and applied the filing rules for surtax caps, out-of-county shipments, credits and the collection allowance. Added summary tabs so the client could check every figure before filing, and kept product prices and details up to date in NetSuite.',
   },
   {
-    when: 'Sep 2023 — Aug 2025',
-    role: 'Freelance Data Analyst',
-    org: 'Upwork · Google Sheets & Excel',
-    text: 'Dashboards, data cleaning and Apps Script automation for clients — a 5.0 rating with every job five stars, the longest engagement running 19 months.',
-  },
-  {
-    when: '2021 — 2023',
+    when: 'Feb 2020 — Jan 2023',
     role: 'Project Coordinator',
     org: 'Saint Joseph Construction · Philippines',
     text: 'Coordinated contractors, clients and permit offices, and prepared project financial reports and post-project reviews.',

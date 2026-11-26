@@ -676,7 +676,7 @@ function realEstate() {
   /* header + slicers */
   s += R(0, 0, W, 64, 'url(#re-hd)');
   s += `<path d="M22,36 L38,21 L54,36 M27,32 V46 H49 V32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="35" y="37" width="6" height="9" fill="${ACC}"/>`;
-  s += N(66, 31, 'Real Estate Lead Generation', { size: 21, w: 700, fill: '#fff' }) + N(66, 50, 'Google Ads + direct mail · motivated-seller leads · Jan – Dec 2025', { size: 11.5, fill: '#b8cde6' });
+  s += N(66, 31, 'Real Estate Lead Generation', { size: 21, w: 700, fill: '#fff' }) + N(66, 50, 'Google Ads + direct mail · motivated-seller leads · Jan – Dec 2025 · sample data, client figures kept private', { size: 11.5, fill: '#b8cde6' });
   [['Channel', 'All'], ['Market', 'All'], ['Year', '2025']].forEach(([lab, val], i) => {
     const w = 150, x = W - 20 - (3 - i) * (w + 10) + 10;
     s += N(x, 21, lab, { size: 10, w: 600, fill: '#b8cde6' });

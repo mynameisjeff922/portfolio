@@ -7,6 +7,7 @@ import { icon, mark } from './icons.js';
 import { dashboardSVG } from './charts.js';
 import { sampleURL, sampleSize } from './samples.js';
 import { buildEditor } from './editor.js';
+import { pressHold } from './hold.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +34,18 @@ $('[data-portrait]').innerHTML = profile.photo
          <path d="M0 34 C12 30 18 22 30 24 S48 34 60 22 S82 6 96 12 S112 8 120 4" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
        </svg>
      </div>`;
+
+// press & hold the portrait to view it full screen (release to close)
+if (profile.photo) {
+  const fig = $('.portrait');
+  fig.setAttribute('aria-label', `Portrait of ${profile.name} — press and hold to view full screen`);
+  pressHold(fig, {
+    kind: 'photo',
+    render: () => Object.assign(document.createElement('img'), { src: profile.photoFull || profile.photo, alt: `Portrait of ${profile.name}` }),
+  });
+}
+addEventListener('holdview:open', () => lenis?.stop());
+addEventListener('holdview:close', () => lenis?.start());
 
 // hero light bars — a bar chart of light behind everything
 {
@@ -78,7 +91,7 @@ $('[data-experience]').innerHTML = experience
           ar = W / H;
         } else media = dashboardSVG(p.layout, p.theme, { W: 1200, H: 750 });
         ar = ar.toFixed(3);
-        return `<figure class="tile" style="--ar:${ar}">${media}<figcaption class="tile-cap"><b>${p.title}</b><span>${p.tag}</span></figcaption></figure>`;
+        return `<figure class="tile" style="--ar:${ar}">${media}</figure>`;
       })
       .join('');
   });

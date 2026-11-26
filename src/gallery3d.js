@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { chartSVG } from './charts.js';
 import { sampleSVG, sampleURL } from './samples.js';
+import { createOffice, officeCanvas } from './office.js';
 
 const svgFor = (item) => (item.sample ? sampleSVG(item.sample, item.crop) : chartSVG(item.kind, item.title, item.theme));
 
@@ -100,7 +101,6 @@ export function initGallery(section, items, { reduce = false } = {}) {
   const stage = section.querySelector('.vis-stage');
   const bgCanvas = section.querySelector('.vis-bg');
   const cardCanvas = section.querySelector('.vis-cards');
-  const cursor = section.querySelector('.vis-cursor');
   const isSmall = matchMedia('(max-width: 760px)').matches;
   const list = isSmall ? items.slice(0, 14) : items;
   section.querySelector('[data-vis-count]').textContent = items.length;
@@ -167,6 +167,20 @@ export function initGallery(section, items, { reduce = false } = {}) {
   (async () => {
     for (const m of meshes) {
       try {
+        if (m.userData.item.office) {
+          // live card: redraw the Agents Office into its texture a few times a second
+          const cv = document.createElement('canvas');
+          cv.width = 1024; cv.height = 640;
+          const office = createOffice(cv);
+          office.frame(3.6);
+          const tex = new THREE.CanvasTexture(cv);
+          tex.minFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          m.userData.live = { office, tex, last: 0 };
+          m.material.uniforms.map.value = tex;
+          m.material.uniforms.uHas.value = 1;
+          continue;
+        }
         const tex = await textureFor(m.userData.item, cR);
         m.material.uniforms.map.value = tex;
         m.material.uniforms.uHas.value = 1;
@@ -185,8 +199,8 @@ export function initGallery(section, items, { reduce = false } = {}) {
     const em = titleEl.querySelector('em');
     const part1 = titleEl.firstChild.textContent;
     const part2 = em ? em.textContent : '';
-    const f1 = `500 ${fs}px Geist, sans-serif`, f2 = `italic 300 ${fs * 1.06}px Fraunces, Georgia, serif`;
-    const ls1 = `${-0.055 * fs}px`, ls2 = `${-0.035 * fs}px`;
+    const f1 = `500 ${fs}px Geist, sans-serif`, f2 = f1;
+    const ls1 = `${-0.055 * fs}px`, ls2 = ls1;
     const c = document.createElement('canvas');
     let ctx = c.getContext('2d');
     ctx.font = f1; ctx.letterSpacing = ls1;
@@ -247,7 +261,6 @@ export function initGallery(section, items, { reduce = false } = {}) {
     });
     stage.addEventListener('pointerleave', () => { mouse.inside = false; ndc.set(9, 9); });
   }
-  const cTitle = cursor.querySelector('.vc-title'), cKind = cursor.querySelector('.vc-kind');
 
   /* loop */
   let raf = 0, p = 0, last = performance.now(), time = 0;
@@ -276,22 +289,20 @@ export function initGallery(section, items, { reduce = false } = {}) {
     }
     if (hit !== hovered) {
       hovered = hit;
-      stage.style.cursor = hit ? 'pointer' : '';
-      if (hit) {
-        cTitle.textContent = hit.userData.item.title;
-        cKind.textContent = hit.userData.item.label || kindLabel(hit.userData.item.kind);
-      }
-      cursor.classList.toggle('on', !!hit);
+      // no hover label — cards just lift slightly
     }
-    mouse.cx += (mouse.x - mouse.cx) * 0.2;
-    mouse.cy += (mouse.y - mouse.cy) * 0.2;
-    cursor.style.transform = `translate3d(${mouse.cx + 18}px, ${mouse.cy + 18}px, 0)`;
 
     for (const m of meshes) {
       const u = m.material.uniforms.uHover;
       u.value += ((m === hovered ? 1 : 0) - u.value) * 0.14;
       const s = 1 + u.value * 0.06;
       m.scale.setScalar(s);
+      const live = m.userData.live;
+      if (live && !reduce && now - live.last > 90) {
+        live.last = now;
+        live.office.frame(now / 1000);
+        live.tex.needsUpdate = true;
+      }
     }
 
     bgU.uTime.value = time;
@@ -310,7 +321,7 @@ function fallback(section, items) {
   section.classList.add('no-gl');
   const ul = section.querySelector('[data-vis-fallback]');
   ul.innerHTML = items.map((it) => {
-    const src = it.image || (it.sample ? sampleURL(it.sample, it.crop) : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgFor(it))}`);
+    const src = (it.office && officeCanvas(960, 600).toDataURL('image/png')) || it.image || (it.sample ? sampleURL(it.sample, it.crop) : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgFor(it))}`);
     return `<li><img src="${src}" alt="${it.title}" loading="lazy" /><span>${it.title}</span></li>`;
   }).join('');
 }

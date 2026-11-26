@@ -2,30 +2,36 @@
    pages on the left, a live report canvas, and the visualizations /
    data panes on the right. Pages auto-advance like a slideshow. */
 import { sampleURL, sampleSize } from './samples.js';
+import { createOffice } from './office.js';
+import { pressHold } from './hold.js';
 import { VIZ_ICONS, mark } from './icons.js';
 
 /* Reports shown in the editor. A page with `image` shows a screenshot (16:10);
    a page with `sample` shows a vector recreation from src/samples.js. */
 const REPORTS = [
   {
-    name: 'Luna Lab · web app', owner: 'Luna Lab',
+    name: 'Web Apps', owner: 'Web Apps',
     pages: [
-      { name: 'Dashboard', image: '/work/luna-dashboard.webp', file: 'Finance Tracker — Dashboard', alt: 'Luna Lab finance tracker dashboard: net worth, income, expenses and trends', viz: 2 },
-      { name: 'Financial Insights', image: '/work/luna-insights.webp', file: 'Finance Tracker — Insights', alt: 'Luna Lab financial insights with a cash-flow Sankey chart', viz: 17 },
-      { name: 'Money Town', image: '/work/luna-money-town.webp', file: 'Finance Tracker — Money Town', alt: 'Luna Lab Money Town: a 3D town built from account balances', viz: 11 },
+      { name: 'Dashboard', image: '/work/finance-dashboard.webp', file: 'Finance Tracker — Dashboard', alt: 'Finance tracker web app dashboard: net worth, income, expenses and trends', viz: 2 },
+      { name: 'Financial Insights', image: '/work/finance-insights.webp', file: 'Finance Tracker — Insights', alt: 'Finance tracker financial insights with a cash-flow Sankey chart, amounts hidden', viz: 17 },
+      // `office: true` = the live Agents Office animation (src/office.js).
+      // To use your own recording instead, replace it with: video: '/work/agents-office.mp4'
+      { name: 'Agents Office', office: true, file: 'Agents Office — clip studio agents', viz: 15 },
     ],
   },
   {
     name: 'Power BI', owner: 'Power BI',
-    pages: [{ name: 'Personal Finance', sample: 'finance', file: 'Personal Finance.pbix', viz: 10 }],
+    pages: [
+      { name: 'Real Estate Leads', sample: 'realEstate', file: 'Real Estate Lead Gen.pbix', viz: 0 },
+      { name: 'Western Star', sample: 'westernStarBlue', file: 'Western Star.pbix', viz: 0 },
+      { name: 'Personal Finance', sample: 'finance', file: 'Personal Finance.pbix', viz: 10 },
+    ],
   },
   {
     name: 'Excel', owner: 'Excel',
     pages: [
       { name: 'Dubai Properties', sample: 'dubai', file: 'Dubai Properties.xlsx', viz: 0 },
       { name: 'Comparative', sample: 'brewery', file: 'Comparative Dashboard.xlsx', viz: 0 },
-      { name: 'Awesome Chocolates', sample: 'chocolates', file: 'Awesome Chocolates.xlsx', viz: 11 },
-      { name: 'Western Star', sample: 'westernStar', file: 'Western Star Enterprises.xlsx', viz: 2 },
     ],
   },
 ];
@@ -46,8 +52,10 @@ const field = (name, on, sigma = true) =>
   `<div class="ed-field"><span class="cb${on ? ' on' : ''}"></span>${sigma ? '<i class="sig">Σ</i>' : '<i class="sig cal">◷</i>'}<span>${name}</span></div>`;
 
 export function buildEditor(root, { reduce }) {
-  const live = PAGES.filter((p) => p.sample || p.image);
+  const live = PAGES.filter((p) => p.sample || p.image || p.office || p.video);
   const slide = (p) => {
+    if (p.office) return `<canvas class="office-canvas" width="1200" height="750" role="img" aria-label="Agents Office: AI agents that pick, edit, design, tag and publish stream clips"></canvas>`;
+    if (p.video) return `<video src="${p.video}" autoplay muted loop playsinline aria-label="${p.name}"></video>`;
     if (p.image) return `<img src="${p.image}" alt="${p.alt ?? p.name}" />`;
     return `<img src="${sampleURL(p.sample)}" alt="${p.name} dashboard by Charlie Jeff Placido" />`;
   };
@@ -162,4 +170,33 @@ export function buildEditor(root, { reduce }) {
 
   vizzes[live[0].viz]?.classList.add('on');
   layout();
+
+  // press & hold a slide to see it full screen
+  slides.forEach((el, i) => {
+    const p = live[i];
+    let office = null;
+    pressHold(el, {
+      kind: 'slide',
+      render: () => {
+        if (p.office) {
+          const cv = Object.assign(document.createElement('canvas'), { width: 1920, height: 1200 });
+          office = createOffice(cv);
+          office.frame(3.6);
+          if (!reduce) office.start();
+          return cv;
+        }
+        if (p.video) return Object.assign(document.createElement('video'), { src: p.video, autoplay: true, muted: true, loop: true, playsInline: true });
+        return Object.assign(document.createElement('img'), { src: p.image || sampleURL(p.sample), alt: p.alt ?? p.name });
+      },
+      onClose: () => { office?.stop(); office = null; },
+    });
+  });
+
+  // animate the Agents Office canvas only while it's on screen
+  root.querySelectorAll('.office-canvas').forEach((cv) => {
+    const office = createOffice(cv);
+    office.frame(3.6);
+    if (reduce) return;
+    new IntersectionObserver(([e]) => (e.isIntersecting ? office.start() : office.stop()), { threshold: 0.05 }).observe(cv);
+  });
 }

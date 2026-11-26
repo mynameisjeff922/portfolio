@@ -7,9 +7,10 @@
 export const profile = {
   name: 'Charlie Jeff Placido',
   short: 'Charlie',
-  role: 'Power BI Developer & Data Analyst',
+  role: 'Power BI Developer / Agentic Coding',
   // set to null to show the art-directed placeholder instead
   photo: '/portrait.jpg',
+  photoFull: '/portrait-full.jpg', // shown full screen when the photo is pressed & held
   email: 'charliejeffplacido@gmail.com',
   availability: 'Open to full-time remote or project work',
   location: 'Based in the Philippines · Works with US teams',
@@ -26,13 +27,13 @@ export const socials = [
 
 /* Tool strip under the hero. `icon` keys live in src/icons.js */
 export const tools = [
+  { name: 'Next.js', icon: 'nextjs' },
   { name: 'Power BI', icon: 'powerbi' },
   { name: 'Excel', icon: 'excel' },
   { name: 'Google Sheets', icon: 'sheets' },
   { name: 'SQL Server', icon: 'sqlserver' },
   { name: 'Power Query', icon: 'powerquery' },
   { name: 'Azure DevOps', icon: 'azuredevops' },
-  { name: 'Next.js', icon: 'nextjs' },
   { name: 'Looker Studio', icon: 'looker' },
   { name: 'Claude', icon: 'claude' },
   { name: 'Analytics', icon: 'analytics' },
@@ -57,10 +58,10 @@ export const certificate = {
 
 export const experience = [
   {
-    when: 'Mar 2026 — Now',
+    when: 'Mar — Nov 2026',
     role: 'Power BI Developer (Contract)',
     org: 'ROMTech · US medical-device company · Remote',
-    text: 'Maintain and extend 23 production Power BI reports across 4 workspaces — orthopedic and cardiac orders, claims, logistics and sales. Moved the reports into Azure DevOps Git (PBIP) with a feature → dev → main release flow and shipped 50+ change PRs through it. Root-caused refresh failures in a ~2,200-line T-SQL model and fixed a failing Power Automate API flow.',
+    text: 'Maintained and extended 23 production Power BI reports across 4 workspaces — orthopedic and cardiac orders, claims, logistics and sales. Moved the reports into Azure DevOps Git (PBIP) with a feature → dev → main release flow and shipped 50+ change PRs through it. Root-caused refresh failures in a ~2,200-line T-SQL model and fixed a failing Power Automate API flow.',
   },
   {
     when: '2023 — 2025',
@@ -84,7 +85,7 @@ export const experience = [
     when: '2015 — 2020',
     role: 'Sales Manager',
     org: 'Western Star Enterprises · Construction supply',
-    text: 'Forecast sales and expenses, managed inventory, and built the Excel reports and VBA tools behind the Western Star dashboards on this page.',
+    text: 'Forecast sales and expenses, managed inventory, and built the Excel reports and VBA tools behind the Western Star figures — rebuilt on this page as a Power BI report.',
   },
   {
     when: '2023 · 2014',
@@ -95,44 +96,38 @@ export const experience = [
 ];
 
 /* Your dashboards. `sample` = a vector recreation from src/samples.js
-   (finance, dubai, brewery, chocolates, westernStar, westernStarBlue);
    `image` = a real screenshot in /public (give its width ÷ height as `ratio`). */
 
 /* Two-row strip ("Reports that speak"). First half → row 1, rest → row 2. */
 export const projects = [
-  { title: 'Luna Lab — Finance Tracker', tag: 'Next.js + Supabase', image: '/work/luna-dashboard.webp', ratio: 1.6 },
+  { title: 'Finance Tracker — Dashboard', tag: 'Web app · Next.js + Supabase', image: '/work/finance-dashboard.webp', ratio: 1.6 },
   { title: 'Dubai Properties', tag: 'Excel · Real estate client', sample: 'dubai' },
   { title: 'Personal Finance Dashboard', tag: 'Power BI', sample: 'finance' },
-  { title: 'Western Star', tag: 'Excel · Production & profit', sample: 'westernStarBlue' },
-  { title: 'Mocama Brewery — Comparative', tag: 'Excel · +15% account engagement', sample: 'brewery' },
-  { title: 'Luna Lab — Financial Insights', tag: 'Next.js + Supabase', image: '/work/luna-insights.webp', ratio: 1.6 },
-  { title: 'Awesome Chocolates', tag: 'Excel · Sales', sample: 'chocolates' },
-  { title: 'Western Star Enterprises', tag: 'Excel · Construction supply', sample: 'westernStar' },
+  { title: 'Western Star', tag: 'Power BI · Production & profit', sample: 'westernStarBlue' },
+  { title: 'Real Estate Lead Generation', tag: 'Power BI · Google Ads & direct mail', sample: 'realEstate' },
+  { title: 'Finance Tracker — Insights', tag: 'Web app · Next.js + Supabase', image: '/work/finance-insights.webp', ratio: 1.6 },
 ];
 
 /* Cards in the 3D "Selected Visuals" gallery — each is a 16:10 crop
    [x, y, w, h] of one of your dashboards, or a screenshot. */
 export const visuals = [
-  { title: 'Luna Lab — Dashboard', image: '/work/luna-dashboard.webp', label: 'Next.js web app' },
+  { title: 'Finance Tracker — Dashboard', image: '/work/finance-dashboard.webp', label: 'Next.js web app' },
   { title: 'Booking status', sample: 'dubai', crop: [762, 2, 448, 280], label: 'Excel · Dubai Properties' },
-  { title: 'Monthly account trends', sample: 'brewery', crop: [698, 68, 432, 270], label: 'Excel · Comparative' },
+  { title: 'Leads & cost per lead', sample: 'realEstate', crop: [8, 166, 576, 360], label: 'Power BI · Real estate' },
   { title: 'Monthly income goal', sample: 'finance', crop: [1004, 66, 352, 220], label: 'Power BI · Personal Finance' },
-  { title: 'Monthly sales', sample: 'chocolates', crop: [470, 48, 640, 400], label: 'Excel · Awesome Chocolates' },
-  { title: 'Income & expense', sample: 'westernStar', crop: [780, 100, 560, 350], label: 'Excel · Western Star Ent.' },
-  { title: 'Monthly production', sample: 'westernStarBlue', crop: [440, 30, 768, 480], label: 'Excel · Western Star' },
-  { title: 'Luna Lab — Financial Insights', image: '/work/luna-insights.webp', label: 'Next.js web app' },
+  { title: 'Expense mix', sample: 'westernStarBlue', crop: [1040, 184, 320, 200], label: 'Power BI · Western Star' },
+  { title: 'Monthly production', sample: 'westernStarBlue', crop: [8, 180, 536, 335], label: 'Power BI · Western Star' },
+  { title: 'Finance Tracker — Insights', image: '/work/finance-insights.webp', label: 'Next.js web app' },
   { title: 'Dubai Properties', sample: 'dubai', crop: [190, 0, 816, 510], label: 'Excel dashboard' },
-  { title: 'Depletions by account', sample: 'brewery', crop: [698, 346, 398, 249], label: 'Excel · Comparative' },
+  { title: 'Lead funnel', sample: 'realEstate', crop: [570, 166, 370, 231.25], label: 'Power BI · Real estate' },
   { title: 'Personal Finance', sample: 'finance', crop: [0, 0, 960, 600], label: 'Power BI dashboard' },
-  { title: 'Sales by country', sample: 'chocolates', crop: [0, 210, 528, 330], label: 'Excel · Awesome Chocolates' },
-  { title: 'Net worth & cash', sample: 'westernStar', crop: [20, 40, 640, 400], label: 'Excel · Western Star Ent.' },
-  { title: 'Revenue & profit', sample: 'westernStarBlue', crop: [600, 232, 616, 385], label: 'Excel · Western Star' },
-  { title: 'Luna Lab — Money Town', image: '/work/luna-money-town.webp', label: 'Next.js web app · 3D' },
+  { title: 'Western Star overview', sample: 'westernStarBlue', crop: [368, 0, 992, 620], label: 'Power BI dashboard' },
+  { title: 'Revenue vs expenses', sample: 'westernStarBlue', crop: [540, 180, 536, 335], label: 'Power BI · Western Star' },
+  { title: 'Agents Office', office: true, label: 'Agentic coding · live loop' },
   { title: 'Income per property', sample: 'dubai', crop: [762, 290, 352, 220], label: 'Excel · Dubai Properties' },
-  { title: 'Comparative Dashboard', sample: 'brewery', crop: [0, 0, 952, 595], label: 'Excel dashboard' },
+  { title: 'Real Estate Lead Generation', sample: 'realEstate', crop: [0, 0, 992, 620], label: 'Power BI dashboard' },
   { title: 'Income / expense trend', sample: 'finance', crop: [588, 262, 416, 260], label: 'Power BI · Personal Finance' },
-  { title: 'Awesome Chocolates', sample: 'chocolates', crop: [0, 0, 880, 550], label: 'Excel dashboard' },
-  { title: 'Western Star Enterprises', sample: 'westernStar', crop: [0, 0, 944, 590], label: 'Excel dashboard' },
+  { title: 'Profit by month', sample: 'westernStarBlue', crop: [8, 285, 536, 335], label: 'Power BI · Western Star' },
 ];
 
 /* "Other experience" cards near the bottom of the page. */
@@ -140,8 +135,8 @@ export const otherExperience = [
   {
     key: 'apps',
     label: 'Software & web apps',
-    title: 'From spreadsheet to software.',
-    text: 'Luna Lab, a full-stack finance platform (160+ commits, 13 Postgres tables, a 3D “Money Town”), and Summit Gear Co., an 8-page Power BI-style sales report rebuilt in Next.js on SQL Server — SQL views as the semantic model, URL-synced slicers. Built with AI-assisted development.',
+    title: 'From Power BI to the web.',
+    text: 'Reports rebuilt as web apps — no per-viewer licences, no visual limits. Summit Gear Co. is an 8-page Power BI-style sales report rebuilt in Next.js on SQL Server (SQL views as the semantic model, URL-synced slicers); my personal finance tracker is a full-stack web app with 160+ commits. Built with agentic coding in Claude Code.',
     tools: [
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'React', icon: 'react' },
@@ -228,8 +223,9 @@ export const footerColumns = [
     title: 'Services',
     links: [
       { label: 'Power BI dashboards', href: '#work' },
-      { label: 'DAX, data models & SQL', href: '#work' },
-      { label: 'Power BI → web apps', href: '#more' },
+      { label: 'Power BI → web migration', href: '#more' },
+      { label: 'Web reports & dashboards', href: '#more' },
+      { label: 'Power BI, DAX & SQL', href: '#work' },
       { label: 'Excel & Google Sheets automation', href: '#work' },
       { label: 'Data cleaning & KPIs', href: '#work' },
     ],

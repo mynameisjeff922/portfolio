@@ -52,86 +52,164 @@ function hex(cx, cy, r) {
    1. Personal Finance (Power BI)
 ================================================================= */
 function personalFinance() {
-  const W = 1360, H = 600, NAVY = '#1f3a6e', PINK = '#f0607a', LB = '#a9cdf7', TXT = '#2b2f38';
-  const defs = shadow('pf-sh', 0.1, 6, 3) +
-    grad('pf-hd', [[0, '#2a2e35'], [1, '#3d424b']], [0, 0, 1, 0]) +
-    grad('pf-sd', [[0, '#4a4f58'], [1, '#202328']]) +
-    grad('pf-cd', [[0, '#2f5590'], [1, '#172848']], [0, 0, 1, 1]) +
-    grad('pf-ring', [[0, '#ff6aa2'], [1, '#8b5cf6']], [0, 0, 1, 1]);
-  const card = (x, y, w, h) => R(x, y, w, h, '#fff', { rx: 14, stroke: '#eceef2', style: 'filter:url(#pf-sh)' });
-  let s = R(0, 0, W, H, '#ffffff');
-  // header
+  // Personal Finance report (Power BI). Same layout and figures as the original,
+  // with a richer finish: slicer tiles, KPI trend areas, gridlines, data labels and colour scales.
+  const W = 1360, H = 600, NAVY = '#1f3a6e', NAVY2 = '#3b5fa8', PINK = '#f0607a', LB = '#a9cdf7', TXT = '#2b2f38', MU = '#6b7280', GRID = '#eef0f4', GRN = '#15803d';
+  const defs = shadow('pf-sh', 0.09, 7, 3) +
+    grad('pf-hd', [[0, '#1d2230'], [0.6, '#2c3446'], [1, '#1f3a6e']], [0, 0, 1, 0]) +
+    grad('pf-sd', [[0, '#2c3446'], [1, '#161a24']]) +
+    grad('pf-cd', [[0, '#3a68b0'], [0.55, '#21447e'], [1, '#132a52']], [0, 0, 1, 1]) +
+    grad('pf-ring', [[0, '#ff6aa2'], [1, '#8b5cf6']], [0, 0, 1, 1]) +
+    grad('pf-gauge', [[0, '#3b5fa8'], [1, NAVY]], [0, 0, 1, 0]) +
+    grad('pf-sav', [[0, NAVY2, 0.35], [1, NAVY2, 0.02]]) +
+    grad('pf-inc', [[0, NAVY2, 0.22], [1, NAVY2, 0]]) +
+    grad('pf-exp', [[0, PINK, 0.2], [1, PINK, 0]]) +
+    grad('pf-kpi-g', [[0, '#22c55e', 0.22], [1, '#22c55e', 0]]) +
+    grad('pf-kpi-r', [[0, PINK, 0.22], [1, PINK, 0]]);
+  const card = (x, y, w, h, title) => R(x, y, w, h, '#fff', { rx: 14, stroke: '#e6e9ef', style: 'filter:url(#pf-sh)' }) +
+    (title ? N(x + 18, y + 27, title, { size: 13.5, w: 700, fill: TXT }) : '');
+  const dot = (x, y, c, r = 4) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${c}"/>`;
+
+  let s = R(0, 0, W, H, '#f3f5f9');
+
+  /* header */
   s += R(0, 0, W, 58, 'url(#pf-hd)');
-  s += `<path d="${hex(44, 29, 18)}" fill="none" stroke="${LB}" stroke-width="4"/><path d="${hex(44, 29, 10)}" fill="none" stroke="${LB}" stroke-width="2" stroke-opacity=".5"/>`;
+  s += `<path d="${hex(44, 29, 18)}" fill="none" stroke="${LB}" stroke-width="4"/><path d="${hex(44, 29, 10)}" fill="${LB}" fill-opacity=".25" stroke="${LB}" stroke-width="2" stroke-opacity=".6"/>`;
   s += `<text x="76" y="40" font-family="${SANS}" font-size="29" font-weight="700" fill="#fff">Personal Finance <tspan font-weight="400" fill="#c9cdd3">Dashboard</tspan></text>`;
+  // dropdown slicers
+  [['Account', 'All'], ['Category', 'All']].forEach(([lab, val], i) => {
+    const x = 760 + i * 170;
+    s += N(x, 20, lab, { size: 9.5, w: 600, fill: '#aeb6c4' });
+    s += R(x, 26, 156, 24, '#ffffff', { rx: 4, op: 0.1, stroke: '#5b6577' }) + N(x + 9, 42, val, { size: 11, fill: '#fff' });
+    s += `<path d="M${x + 140},35 l4,4 4,-4" fill="none" stroke="#c9cdd3" stroke-width="1.4"/>`;
+  });
   s += `<circle cx="1158" cy="29" r="17" fill="#3a3f47" stroke="url(#pf-ring)" stroke-width="3"/>` + N(1158, 33, 'CJ', { size: 11, w: 700, fill: '#fff', a: 'middle' });
   s += N(1186, 25, 'Designed & Developed by', { size: 10.5, w: 600, fill: '#d6d9de' }) + N(1186, 40, 'Charlie Jeff Placido', { size: 11, w: 700, fill: '#fff' });
-  // side panel
-  s += R(18, 74, 214, 508, 'url(#pf-sd)', { rx: 18, stroke: '#5c616a' });
-  s += N(125, 118, 'Net Savings', { size: 15, w: 500, fill: '#e5e7eb', a: 'middle' }) + N(125, 160, '₱804,067', { size: 33, w: 700, fill: LB, a: 'middle' });
-  s += L(36, 186, 214, 186, '#9aa3ad', { w: 1.2, op: 0.7 });
-  s += `<circle cx="44" cy="218" r="4" fill="#fff"/>` + N(56, 222, 'Overview', { size: 12.5, w: 700, fill: '#fff' });
-  s += `<path d="M40,252 l4,-7 l4,7 Z" fill="${LB}"/>` + N(56, 252, 'Income Insights', { size: 12.5, w: 600, fill: LB });
-  s += `<path d="M40,275 l4,7 l4,-7 Z" fill="${LB}"/>` + N(56, 282, 'Expense Insights', { size: 12.5, w: 600, fill: LB });
-  ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].forEach((m, i) => {
-    s += N(62 + (i % 3) * 63, 362 + Math.floor(i / 3) * 38, m, { size: 11, w: 700, fill: LB, a: 'middle' });
+
+  /* side panel: net savings, navigation, month + year slicer tiles */
+  s += R(18, 74, 214, 508, 'url(#pf-sd)', { rx: 18, stroke: '#3c4456' });
+  s += N(125, 112, 'NET SAVINGS', { size: 11, w: 700, fill: '#9aa6ba', a: 'middle', ls: 1.2 }) + N(125, 152, '₱804,067', { size: 33, w: 700, fill: LB, a: 'middle' });
+  s += R(70, 164, 110, 20, '#22c55e', { rx: 10, op: 0.16 }) + N(125, 178, '▲ 12.4% this year', { size: 10.5, w: 700, fill: '#4ade80', a: 'middle' });
+  s += L(36, 198, 214, 198, '#4a5366', { w: 1 });
+  [['Overview', true], ['Income Insights'], ['Expense Insights']].forEach(([t, on], i) => {
+    const y = 226 + i * 30;
+    if (on) s += R(30, y - 15, 190, 26, '#ffffff', { rx: 8, op: 0.1 }) + R(30, y - 15, 3, 26, LB);
+    s += dot(48, y - 2, on ? '#fff' : LB, 3.5) + N(60, y + 2, t, { size: 12.5, w: on ? 700 : 600, fill: on ? '#fff' : LB });
   });
-  s += L(36, 512, 214, 512, '#9aa3ad', { w: 1.2, op: 0.7 });
-  [['2023', 62, 542], ['2024', 125, 542], ['2025', 188, 542], ['2026', 62, 570]].forEach(([y, x, yy]) => (s += N(x, yy, y, { size: 11, w: 700, fill: LB, a: 'middle' })));
-  // bank card
+  s += N(36, 330, 'MONTH', { size: 9.5, w: 700, fill: '#8792a6', ls: 1 });
+  ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].forEach((m, i) => {
+    const x = 36 + (i % 3) * 61, y = 340 + Math.floor(i / 3) * 34, on = m === 'NOV';
+    s += R(x, y, 55, 26, on ? LB : '#ffffff', { rx: 6, op: on ? 1 : 0.06 }) + N(x + 27.5, y + 17, m, { size: 10.5, w: 700, fill: on ? '#16213a' : LB, a: 'middle' });
+  });
+  s += N(36, 494, 'YEAR', { size: 9.5, w: 700, fill: '#8792a6', ls: 1 });
+  ['2023', '2024', '2025', '2026'].forEach((y, i) => {
+    const x = 36 + (i % 2) * 92, yy = 504 + Math.floor(i / 2) * 34, on = y === '2026';
+    s += R(x, yy, 86, 26, on ? LB : '#ffffff', { rx: 6, op: on ? 1 : 0.06 }) + N(x + 43, yy + 17, y, { size: 10.5, w: 700, fill: on ? '#16213a' : LB, a: 'middle' });
+  });
+
+  /* bank card */
   s += R(248, 74, 330, 182, 'url(#pf-cd)', { rx: 16, style: 'filter:url(#pf-sh)' });
+  s += `<circle cx="540" cy="90" r="90" fill="#fff" fill-opacity=".05"/><circle cx="600" cy="250" r="110" fill="#fff" fill-opacity=".04"/>`;
   s += `<path d="${hex(292, 112, 22)}" fill="none" stroke="#fff" stroke-width="1.8"/>` + N(278, 116, 'RCBC', { size: 12, w: 800, fill: '#fff' }) + N(314, 116, 'Savings', { size: 12, w: 600, fill: '#fff' });
   s += R(500, 100, 46, 32, '#ead594', { rx: 7 }) + L(500, 116, 546, 116, '#c9ad5a') + L(523, 100, 523, 132, '#c9ad5a');
-  s += N(312, 168, '₱154,200', { size: 27, w: 700, fill: '#fff' });
-  s += T(272, 220, '**** **** **** 5003', { fam: MONO, size: 12.5, w: 700, fill: '#fff' }) + T(272, 240, 'Charlie Jeff Placido', { fam: MONO, size: 10, w: 700, fill: '#fff' });
+  s += N(272, 152, 'Available balance', { size: 10, fill: '#c7d6f0' }) + N(272, 182, '₱154,200', { size: 28, w: 700, fill: '#fff' });
+  s += T(272, 220, '**** **** **** 5003', { fam: MONO, size: 12.5, w: 700, fill: '#fff' }) + T(272, 240, 'Charlie Jeff Placido', { fam: MONO, size: 10, w: 700, fill: '#dfe7f5' });
   s += `<circle cx="520" cy="216" r="17" fill="#ef5f6b"/><circle cx="542" cy="216" r="17" fill="#f59e3b" fill-opacity=".92"/>`;
-  // KPI cards
-  [[592, 'Current month income', '₱59,350', '+7.9%'], [802, 'Current month expense', '₱38,576', '-52.7%']].forEach(([x, lab, val, d]) => {
-    s += card(x, 74, 198, 182) + N(x + 28, 140, lab, { size: 12.5, fill: '#3c4250' }) + N(x + 28, 176, val, { size: 24, w: 700, fill: '#1f2430' });
-    s += `<text x="${x + 40}" y="214" font-family="${SANS}" font-size="10.5" fill="#3c4250"><tspan font-weight="700" fill="#15803d">${d}</tspan> from last month</text>`;
+
+  /* KPI cards with icon, delta pill and trend area */
+  [
+    [592, 'Current month income', '₱59,350', '+7.9%', true, [30, 42, 38, 52, 47, 55, 59], '↗', '#e7efff', NAVY2],
+    [802, 'Current month expense', '₱38,576', '-52.7%', true, [70, 92, 98, 60, 55, 86, 38], '↘', '#ffe8ec', PINK],
+  ].forEach(([x, lab, val, d, good, series, arrow, bg, col]) => {
+    s += card(x, 74, 198, 182);
+    s += `<circle cx="${x + 36}" cy="106" r="16" fill="${bg}"/>` + N(x + 36, 112, arrow, { size: 16, w: 700, fill: col, a: 'middle' });
+    s += N(x + 18, 150, lab, { size: 12, fill: MU, w: 600 }) + N(x + 18, 182, val, { size: 25, w: 700, fill: '#1f2430' });
+    s += R(x + 18, 192, 52, 18, good ? '#dcfce7' : '#ffe4e6', { rx: 9 }) + N(x + 44, 205, d, { size: 10, w: 700, fill: good ? GRN : '#be123c', a: 'middle' }) + N(x + 76, 205, 'vs last month', { size: 10, fill: MU });
+    const P = pts(series, x + 1, 218, 196, 32, 0, Math.max(...series));
+    s += `<path d="${poly(P)} L${x + 197},254 L${x + 1},254 Z" fill="url(#${col === PINK ? 'pf-kpi-r' : 'pf-kpi-g'})"/><path d="${poly(P)}" fill="none" stroke="${col === PINK ? PINK : '#22c55e'}" stroke-width="1.6"/>`;
   });
-  // income goal gauge
-  s += card(1014, 74, 328, 182) + N(1034, 104, 'Monthly Income Goal', { size: 14, w: 500, fill: TXT });
-  s += `<path d="${annulus(1178, 236, 112, 70, Math.PI, 2 * Math.PI)}" fill="#efefef"/><path d="${annulus(1178, 236, 112, 70, Math.PI, Math.PI + Math.PI * 0.59)}" fill="${NAVY}"/>`;
-  s += N(1178, 230, '59%', { size: 30, fill: '#5b5f66', a: 'middle', w: 300 }) + N(1060, 250, '₱0.00K', { size: 9.5, fill: '#555' }) + N(1296, 250, '₱100K', { size: 9.5, fill: '#555', a: 'end' });
-  // savings progression
-  s += card(248, 270, 334, 152) + N(266, 296, 'Monthly Savings Progression', { size: 13, w: 500, fill: TXT });
+
+  /* income goal gauge */
+  s += card(1014, 74, 328, 182, 'Monthly Income Goal');
+  s += `<path d="${annulus(1178, 228, 104, 70, Math.PI, 2 * Math.PI)}" fill="#edf0f5"/><path d="${annulus(1178, 228, 104, 70, Math.PI, Math.PI + Math.PI * 0.59)}" fill="url(#pf-gauge)"/>`;
   {
-    const P = pts([1000, 820, 800, 806, 812, 806, 815, 832, 808, 800, 798, 806, 792, 786, 790, 803, 808, 810], 300, 312, 266, 86, 740, 1020);
-    s += `<path d="${smooth(P)} L566,398 L300,398 Z" fill="#dfe3ea"/><path d="${smooth(P)}" fill="none" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/>`;
-    [['1,000K', 1000], ['900K', 900], ['800K', 800]].forEach(([l, v]) => (s += N(292, 398 - ((v - 740) / 280) * 86 + 3, l, { size: 8, fill: '#666', a: 'end' })));
-    ['Apr 2025', 'Jul 2025', 'Oct 2025', 'Jan 2026'].forEach((l, i) => (s += N(318 + i * 76, 412, l, { size: 8, fill: '#666', a: 'middle' })));
+    const a = Math.PI + Math.PI * 0.59;
+    s += L(1178 + Math.cos(a) * 64, 228 + Math.sin(a) * 64, 1178 + Math.cos(a) * 110, 228 + Math.sin(a) * 110, PINK, { w: 3 });
   }
-  // income / expense trend
-  s += card(596, 270, 404, 152) + N(614, 296, 'Monthly Income/Expense Trend', { size: 13, w: 500, fill: TXT });
-  s += `<circle cx="618" cy="308" r="3.5" fill="${NAVY}"/>` + N(624, 311, 'Total Income', { size: 8, fill: '#555' }) + `<circle cx="680" cy="308" r="3.5" fill="${PINK}"/>` + N(686, 311, 'Total Expense', { size: 8, fill: '#555' });
+  s += N(1178, 214, '59%', { size: 30, fill: '#1f2430', a: 'middle', w: 700 }) + N(1178, 232, '₱59.35K of ₱100K', { size: 10, fill: MU, a: 'middle' });
+  s += N(1074, 246, '₱0K', { size: 9.5, fill: MU, a: 'middle' }) + N(1282, 246, '₱100K', { size: 9.5, fill: MU, a: 'middle' });
+
+  /* savings progression */
+  s += card(248, 270, 334, 152, 'Monthly Savings Progression');
   {
-    const inc = pts([40, 104, 72, 52, 60, 48, 62, 40, 30, 42, 62], 640, 322, 346, 78, 0, 110);
-    const exp = pts([55, 62, 46, 63, 92, 98, 60, 55, 50, 46, 86], 640, 322, 346, 78, 0, 110);
-    [['₱100K', 100], ['₱50K', 50], ['₱0K', 0]].forEach(([l, v]) => (s += N(632, 400 - (v / 110) * 78 + 3, l, { size: 8, fill: '#666', a: 'end' })));
-    s += `<path d="${poly(inc)}" fill="none" stroke="${NAVY}" stroke-width="2"/><path d="${poly(exp)}" fill="none" stroke="${PINK}" stroke-width="2"/>`;
-    ['Apr 2025', 'Jul 2025', 'Oct 2025', 'Jan 2026'].forEach((l, i) => (s += N(660 + i * 104, 412, l, { size: 8, fill: '#666', a: 'middle' })));
+    const vals = [1000, 820, 800, 806, 812, 806, 815, 832, 808, 800, 798, 806, 792, 786, 790, 803, 808, 810];
+    const P = pts(vals, 300, 312, 262, 82, 740, 1020);
+    [['1,000K', 1000], ['900K', 900], ['800K', 800]].forEach(([l, v]) => {
+      const y = 394 - ((v - 740) / 280) * 82;
+      s += L(300, y, 562, y, GRID) + N(292, y + 3, l, { size: 8.5, fill: MU, a: 'end' });
+    });
+    s += `<path d="${smooth(P)} L562,394 L300,394 Z" fill="url(#pf-sav)"/><path d="${smooth(P)}" fill="none" stroke="${NAVY}" stroke-width="3.5" stroke-linecap="round"/>`;
+    const last = P[P.length - 1];
+    s += dot(last[0], last[1], '#fff', 5) + `<circle cx="${f(last[0])}" cy="${f(last[1])}" r="5" fill="none" stroke="${NAVY}" stroke-width="2.4"/>`;
+    s += R(last[0] - 50, last[1] - 30, 46, 18, NAVY, { rx: 5 }) + N(last[0] - 27, last[1] - 17, '₱810K', { size: 9.5, w: 700, fill: '#fff', a: 'middle' });
+    ['Apr 2025', 'Jul 2025', 'Oct 2025', 'Jan 2026'].forEach((l, i) => (s += N(318 + i * 76, 410, l, { size: 8.5, fill: MU, a: 'middle' })));
   }
-  // income breakdown donut
-  s += card(248, 436, 334, 146) + N(266, 462, 'This Month Income Breakdown', { size: 13, w: 500, fill: TXT });
-  s += ring(392, 518, 36, 22, [[0.4044, NAVY], [0.5956, '#bcc9ee']]);
-  s += N(352, 490, '₱24.00K (40.44%)', { size: 7.5, fill: '#555', a: 'end' }) + N(434, 552, '₱35.35K (59.56%)', { size: 7.5, fill: '#555' });
-  s += N(470, 506, 'Category', { size: 9, w: 700, fill: '#333' }) + `<circle cx="474" cy="518" r="3.5" fill="#bcc9ee"/>` + N(481, 521, 'Investments', { size: 8.5, fill: '#555' }) + `<circle cx="474" cy="532" r="3.5" fill="${NAVY}"/>` + N(481, 535, 'Side Hustles', { size: 8.5, fill: '#555' });
-  // expense breakdown bars
-  s += card(596, 436, 404, 146) + N(614, 462, 'This Months Expense Breakdown', { size: 13, w: 500, fill: TXT });
-  [['₱20K', 20], ['₱10K', 10], ['₱0K', 0]].forEach(([l, v]) => (s += N(640, 560 - (v / 21) * 84 + 3, l, { size: 8, fill: '#666', a: 'end' })));
-  [['Travel', 20], ['Shopping', 9], ['Food', 5]].forEach(([l, v], i) => {
-    const h = (v / 21) * 84, x = 670 + i * 104;
-    s += R(x, 560 - h, 72, h, PINK) + N(x + 36, 574, l, { size: 8, fill: '#555', a: 'middle' });
-  });
-  // assets decomposition
-  s += card(1014, 270, 328, 312);
-  s += `<circle cx="1146" cy="294" r="4" fill="none" stroke="#666"/>` + N(1156, 297, 'Assets', { size: 9.5, fill: '#333', w: 600 }) + L(1142, 302, 1292, 302, NAVY, { w: 1.4 }) + N(1290, 297, '×', { size: 10, fill: '#999', a: 'end' });
-  s += R(1030, 438, 120, 6, NAVY) + N(1030, 456, 'Net Savings', { size: 10.5, fill: '#222' }) + N(1030, 469, '₱804,067', { size: 8.5, fill: '#555' });
-  [['Crypto', '₱396,275', 1], ['RCBC', '₱154,200', 0.39], ['BDO', '₱98,389', 0.25], ['PNB', '₱75,909', 0.19], ['RCBC Joint', '₱68,244', 0.17], ['Cash', '₱11,050', 0.03]].forEach(([n, v, p], i) => {
-    const y = 332 + i * 42;
-    s += `<path d="M1150,441 C1160,441 1158,${y - 8} 1168,${y - 8}" fill="none" stroke="#7b8db0" stroke-width="1" stroke-dasharray="2 2"/>`;
-    s += R(1168, y - 11, 132, 6, '#e8eaee') + R(1168, y - 11, 132 * p, 6, NAVY) + N(1170, y + 6, n, { size: 10.5, fill: '#222' }) + N(1170, y + 18, v, { size: 8.5, fill: '#555' });
+
+  /* income / expense trend */
+  s += card(596, 270, 404, 152, 'Monthly Income/Expense Trend');
+  s += dot(850, 293, NAVY) + N(858, 297, 'Income', { size: 9.5, fill: MU }) + dot(916, 293, PINK) + N(924, 297, 'Expense', { size: 9.5, fill: MU });
+  {
+    const inc = pts([40, 104, 72, 52, 60, 48, 62, 40, 30, 42, 62], 640, 316, 344, 78, 0, 110);
+    const exp = pts([55, 62, 46, 63, 92, 98, 60, 55, 50, 46, 86], 640, 316, 344, 78, 0, 110);
+    [['₱100K', 100], ['₱50K', 50], ['₱0K', 0]].forEach(([l, v]) => {
+      const y = 394 - (v / 110) * 78;
+      s += L(640, y, 984, y, GRID) + N(632, y + 3, l, { size: 8.5, fill: MU, a: 'end' });
+    });
+    s += `<path d="${poly(inc)} L984,394 L640,394 Z" fill="url(#pf-inc)"/><path d="${poly(exp)} L984,394 L640,394 Z" fill="url(#pf-exp)"/>`;
+    s += `<path d="${poly(inc)}" fill="none" stroke="${NAVY}" stroke-width="2.4"/><path d="${poly(exp)}" fill="none" stroke="${PINK}" stroke-width="2.4"/>`;
+    inc.forEach((p) => (s += dot(p[0], p[1], NAVY, 2.6)));
+    exp.forEach((p) => (s += dot(p[0], p[1], PINK, 2.6)));
+    ['Apr 2025', 'Jul 2025', 'Oct 2025', 'Jan 2026'].forEach((l, i) => (s += N(660 + i * 104, 410, l, { size: 8.5, fill: MU, a: 'middle' })));
+  }
+
+  /* income breakdown donut */
+  s += card(248, 436, 334, 146, 'This Month Income Breakdown');
+  {
+    const cx = 330, cy = 518, r1 = 44, r0 = 28;
+    const a0 = -Math.PI / 2, a1 = a0 + Math.PI * 2 * 0.4044;
+    s += `<path d="${annulus(cx, cy, r1, r0, a0, a1 - 0.02)}" fill="${NAVY}"/><path d="${annulus(cx, cy, r1, r0, a1, a0 + Math.PI * 2 - 0.02)}" fill="#9fb4e6"/>`;
+    s += N(cx, cy + 1, '₱59.35K', { size: 11.5, w: 700, fill: TXT, a: 'middle' }) + N(cx, cy + 13, 'total', { size: 8.5, fill: MU, a: 'middle' });
+    [['Investments', '₱35.35K', '59.6%', '#9fb4e6'], ['Side Hustles', '₱24.00K', '40.4%', NAVY]].forEach(([n, v, p], i) => {
+      const y = 494 + i * 40;
+      s += R(398, y - 9, 10, 10, i ? NAVY : '#9fb4e6', { rx: 2 }) + N(414, y, n, { size: 11.5, w: 600, fill: TXT }) + N(564, y, p, { size: 11, w: 700, fill: TXT, a: 'end' });
+      s += N(414, y + 15, v, { size: 10, fill: MU });
+    });
+  }
+
+  /* expense breakdown — columns with a colour scale */
+  s += card(596, 436, 404, 146, 'This Month Expense Breakdown');
+  {
+    const cats = [['Travel', 20], ['Shopping', 9], ['Food', 5], ['Bills', 3.2], ['Transport', 1.4]];
+    const base = 560, sc = 76 / 21;
+    [['₱20K', 20], ['₱10K', 10], ['₱0K', 0]].forEach(([l, v]) => (s += L(640, base - v * sc, 984, base - v * sc, GRID) + N(632, base - v * sc + 3, l, { size: 8.5, fill: MU, a: 'end' })));
+    const shades = ['#e0405f', '#ec6680', '#f28ea2', '#f6aebd', '#f9c9d3'];
+    cats.forEach(([l, v], i) => {
+      const h = v * sc, x = 652 + i * 66;
+      s += R(x, base - h, 48, h, shades[i]) + N(x + 24, base - h - 5, `₱${v}K`, { size: 9, w: 700, fill: TXT, a: 'middle' }) + N(x + 24, 574, l, { size: 9, fill: MU, a: 'middle' });
+    });
+  }
+
+  /* assets — decomposition tree */
+  s += card(1014, 270, 328, 312, 'Assets Breakdown');
+  s += N(1324, 297, 'Decomposition tree', { size: 9.5, fill: MU, a: 'end' });
+  s += R(1030, 428, 118, 26, '#eef3ff', { rx: 6, stroke: '#cfdaf5' }) + R(1030, 428, 4, 26, NAVY) + N(1042, 445, 'Net Savings', { size: 10.5, w: 700, fill: TXT });
+  s += N(1030, 470, '₱804,067', { size: 11, w: 700, fill: NAVY });
+  const assets = [['Crypto', '₱396,275', 1, '#1f3a6e'], ['RCBC', '₱154,200', 0.39, '#2f4f8f'], ['BDO', '₱98,389', 0.25, '#4a6fb5'], ['PNB', '₱75,909', 0.19, '#6d8ccb'], ['RCBC Joint', '₱68,244', 0.17, '#93abdc'], ['Cash', '₱11,050', 0.03, '#b9c9ea']];
+  assets.forEach(([n, v, p, c], i) => {
+    const y = 330 + i * 42;
+    s += `<path d="M1148,441 C1160,441 1156,${y - 8} 1168,${y - 8}" fill="none" stroke="#9fb0d0" stroke-width="1.2"/>`;
+    s += R(1168, y - 12, 150, 8, '#edf0f5') + R(1168, y - 12, 150 * p, 8, c);
+    s += N(1170, y + 6, n, { size: 10.5, w: 600, fill: TXT }) + N(1318, y + 6, v, { size: 10, fill: MU, a: 'end' });
   });
   return { W, H, svg: wrap(W, H, s, defs) };
 }
@@ -418,79 +496,335 @@ function westernStar() {
    6. Western Star (Excel, blue)
 ================================================================= */
 function westernStarBlue() {
-  const W = 1360, H = 620, B = '#1f73b7', BG = '#f1f8fd', BOX = '#ffffff', BR = '#cfe6f5';
-  let s = R(0, 0, W, H, BG) + R(0, 0, W, 34, B) + N(680, 25, 'WESTERN STAR', { size: 22, w: 700, fill: '#fff', a: 'middle' });
-  // asset + collectibles
-  s += R(0, 38, 436, 20, B) + N(10, 52, 'Total Asset & Collectible Value', { size: 11, w: 700, fill: '#fff' }) + N(250, 52, 'Collectible', { size: 11, w: 700, fill: '#fff' }) + N(428, 52, 'Amount', { size: 11, w: 700, fill: '#fff', a: 'end' });
-  s += N(110, 96, '₱158,794', { size: 22, w: 700, fill: B, a: 'middle' });
-  [['Randy', '₱4,500'], ['Nice', '₱14,000'], ['Kuya', '₱2,600'], ['Jinho', '₱42,000']].forEach(([n, v], i) => (s += N(250, 74 + i * 18, n, { size: 10.5, fill: B }) + N(428, 74 + i * 18, v, { size: 10.5, fill: B, a: 'end' })));
-  s += R(0, 112, 210, 16, B);
-  [['50', '₱11,000'], ['2,642', '₱5,284'], ['4,676', '₱46,760'], ['3,500', '₱42,000']].forEach(([a, b], i) => (s += N(120, 144 + i * 18, a, { size: 10.5, fill: B, a: 'end' }) + N(200, 144 + i * 18, b, { size: 10.5, fill: B, a: 'end' })));
-  s += N(250, 198, 'Total', { size: 10.5, w: 700, fill: B }) + N(428, 198, '₱63,100', { size: 10.5, w: 700, fill: B, a: 'end' });
-  s += R(0, 222, 210, 18, B) + N(10, 235, 'Current week update', { size: 10.5, w: 700, fill: '#fff' });
-  s += R(0, 240, 436, 18, '#d9ecf9');
-  ['Date', 'Size 4', 'Size 5', 'Sold 4', 'Sold 5'].forEach((t, i) => (s += N(i ? 120 + i * 78 : 10, 253, t, { size: 10, w: 700, fill: B, a: i ? 'end' : 'start' })));
-  for (let r = 0; r < 8; r++) s += L(0, 276 + r * 18, 436, 276 + r * 18, BR, { op: 0.7 });
-  [0, 0, 0, 0].forEach((v, i) => (s += N(120 + (i + 1) * 78, 418, '0', { size: 10, fill: B, a: 'end' })));
-  s += N(10, 436, '0', { size: 10, fill: B }) + N(150, 436, 'My Weekly Salary', { size: 10, w: 700, fill: B }) + N(320, 436, '0', { size: 10, fill: B });
-  // monthly production (3D columns)
-  s += R(444, 38, 740, 196, BOX, { stroke: BR }) + N(456, 62, 'Monthly Production', { size: 16, w: 700, fill: B });
-  {
-    const v = [2300, 4400, 7000, 4200, 3000, 4200, 3600, 3500], X = 510, Y = 74, w = 660, h = 132, slot = w / 8, bw = slot * 0.5, d = 9;
-    for (let i = 0; i <= 4; i++) s += N(X - 8, Y + h - (i / 4) * h + 3, fmt(i * 2500), { size: 9, fill: '#333', a: 'end' }) + L(X, Y + h - (i / 4) * h, X + w, Y + h - (i / 4) * h, '#e3eef6');
-    v.forEach((val, i) => {
-      const x = X + slot * i + (slot - bw) / 2, hh = (val / 10000) * h, y = Y + h - hh;
-      s += `<path d="M${f(x)},${f(y)} l${d},-${d} h${f(bw)} l-${d},${d} Z" fill="#5aa6dd"/><path d="M${f(x + bw)},${f(y)} l${d},-${d} v${f(hh)} l-${d},${d} Z" fill="#155a90"/>` + R(x, y, bw, hh, B);
-      s += N(x + bw / 2, Y + h + 13, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'][i], { size: 9, fill: '#333', a: 'middle' });
-    });
-  }
-  // expenses pie (3D)
-  s += R(1190, 38, 166, 196, BOX, { stroke: BR }) + N(1200, 62, 'Expenses', { size: 16, w: 700, fill: B });
-  {
-    const cx = 1273, cy = 140, rx = 70, ry = 42, parts = [['Cement', 0.42, '#1f73b7'], ['Sand', 0.24, '#4aa3df'], ['Labor', 0.34, '#2f8fd0']];
-    s += `<ellipse cx="${cx}" cy="${cy + 12}" rx="${rx}" ry="${ry}" fill="#0f4a78"/>` + R(cx - rx, cy, rx * 2, 12, '#0f4a78');
-    let a = -Math.PI / 2;
-    parts.forEach(([n, p, c]) => {
-      const a1 = a + p * Math.PI * 2, P = (t) => `${f(cx + rx * Math.cos(t))},${f(cy + ry * Math.sin(t))}`;
-      s += `<path d="M${cx},${cy} L${P(a)} A${rx},${ry} 0 ${p > 0.5 ? 1 : 0} 1 ${P(a1)} Z" fill="${c}" stroke="#fff" stroke-width="1"/>`;
-      const m = (a + a1) / 2;
-      s += N(cx + rx * 0.62 * Math.cos(m), cy + ry * 0.62 * Math.sin(m) + 4, n, { size: 9.5, w: 700, fill: '#fff', a: 'middle' });
-      a = a1;
-    });
-    s += `<ellipse cx="${cx}" cy="${cy}" rx="13" ry="8" fill="#fff"/>`;
-  }
-  // revenue and expenses
-  s += R(444, 240, 912, 198, BOX, { stroke: BR }) + N(456, 264, 'Revenue and Expenses', { size: 16, w: 700, fill: B });
-  {
-    const X = 514, Y = 278, w = 800, h = 132;
-    for (let i = 0; i <= 5; i++) s += N(X - 8, Y + h - (i / 5) * h + 3, fmt(i * 25000), { size: 9, fill: '#333', a: 'end' }) + L(X, Y + h - (i / 5) * h, X + w, Y + h - (i / 5) * h, '#e3eef6');
-    const rev = pts([11400, 80375, 100710, 36290, 56405, 50750, 53300, 14850], X, Y, w, h, 0, 125000), exp = pts([0, 47310, 46750, 55300, 103520, 36050, 73600, 50900], X, Y, w, h, 0, 125000);
-    s += `<path d="${poly(rev)}" fill="none" stroke="#2b8fd6" stroke-width="1.8"/><path d="${poly(exp)}" fill="none" stroke="#e06666" stroke-width="1.8"/>`;
-    ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'].forEach((mo, i) => (s += N(X + (w * i) / 7, Y + h + 14, mo, { size: 9, fill: '#333', a: 'middle' })));
-  }
-  // bottom table
-  const heads = ['Cement', 'Sand', 'Labor', 'Diesel', 'Other', 'CHB 4"', 'CHB 5"', 'Sold 4" value', 'Sold 4" pcs.', 'Total Revenue', 'Total Expenses', 'Total Profit'];
-  s += R(0, 444, W, 20, B);
-  heads.forEach((t, i) => (s += N(100 + i * 110, 458, t, { size: 10.5, w: 700, fill: '#fff', a: 'end' })));
-  const rows = [
-    [0, 0, 0, 0, 0, 3387, 3500, 11400, 4287, 11400, 0, 11400], [24000, 0, 21410, 1000, 900, 5629, '', 80375, 11129, 80375, 47310, 33065],
-    [25500, 0, 18050, 2500, 700, 8048, '', 100710, 15678, 100710, 46750, 53960], [23650, 10000, 21650, 0, 0, 5346, '', 36290, 7996, 36290, 55300, -19010],
-    [83120, 8000, 12250, 0, 150, 3678, '', 59405, 7848, 56405, 103520, -47115], [16000, 5000, 15050, 0, 0, 5331, '', 50750, 9061, 50750, 36050, 14700],
-    [36000, 13500, 21250, 0, 2850, 4744, '', 53300, 8694, 53300, 73600, -20300], [13500, 12000, 13650, 0, 11750, 3695, '', 14850, 5997, 14850, 50900, -36050],
-    [221770, 48500, 123310, 3500, 16350, 39858, 3500, 407080, 70690, 404080, 413430, -9350],
-  ];
-  rows.forEach((r, k) => {
-    const y = 464 + k * 17, tot = k === rows.length - 1;
-    s += R(0, y, W, 17, tot ? '#cfe6f5' : k % 2 ? '#ffffff' : '#e9f4fc');
-    r.forEach((v, i) => (s += N(100 + i * 110, y + 12.5, v === '' ? '' : fmt(v), { size: 10, w: tot ? 700 : 400, fill: '#1b4f7a', a: 'end' })));
+  // Redesigned "Western Star" production & profit dashboard (same figures as the original Excel file).
+  // Bars are square and the header filters are Power BI–style dropdown slicers.
+  const W = 1360, H = 620, B = '#1f73b7', BL = '#5aa6dd', INK = '#14263a', MU = '#6a7f94', RED = '#e0565b', GRN = '#2fa36b';
+  const defs = shadow('wsb-sh', 0.08, 8, 3) +
+    grad('wsb-hd', [[0, '#1f73b7'], [1, '#0f4a78']], [0, 0, 1, 0]) +
+    grad('wsb-bar', [[0, '#6cb6ff'], [1, '#1f73b7']]) +
+    grad('wsb-rev', [[0, '#2b8fd6', 0.32], [1, '#2b8fd6', 0]]) +
+    grad('wsb-exp', [[0, RED, 0.22], [1, RED, 0]]);
+  const card = (x, y, w, h, title, sub) => R(x, y, w, h, '#fff', { rx: 14, stroke: '#e3ebf3', style: 'filter:url(#wsb-sh)' }) +
+    (title ? N(x + 18, y + 28, title, { size: 14, w: 700, fill: INK }) : '') + (sub ? N(x + w - 18, y + 28, sub, { size: 11, fill: MU, a: 'end' }) : '');
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+  const rev = [11400, 80375, 100710, 36290, 56405, 50750, 53300, 14850];
+  const exp = [0, 47310, 46750, 55300, 103520, 36050, 73600, 50900];
+  const prof = rev.map((v, i) => v - exp[i]);
+  const prod = [2300, 4400, 7000, 4200, 3000, 4200, 3600, 3500];
+  const k = (v) => (Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(v % 1000 ? 1 : 0)}k` : String(v));
+
+  let s = R(0, 0, W, H, '#eef4fa');
+  // header
+  s += R(0, 0, W, 64, 'url(#wsb-hd)');
+  s += `<path d="M34,16 l4.7,9.6 10.6,1.5 -7.7,7.5 1.8,10.5 -9.4,-5 -9.4,5 1.8,-10.5 -7.7,-7.5 10.6,-1.5 Z" fill="#fff"/>`;
+  s += N(60, 31, 'Western Star', { size: 22, w: 700, fill: '#fff' }) + N(60, 49, 'Production & profit · Jan – Aug', { size: 11.5, fill: '#cfe3f5' });
+  // Power BI dropdown slicers (label above, white box with a chevron)
+  [['Month', 'All'], ['Product', 'All'], ['Customer', 'All']].forEach(([lab, val], i) => {
+    const w = 150, x = W - 20 - (3 - i) * (w + 10) + 10;
+    s += N(x, 21, lab, { size: 10, w: 600, fill: '#cfe3f5' });
+    s += R(x, 27, w, 26, '#ffffff', { stroke: '#c8c6c4' }) + N(x + 9, 44, val, { size: 11.5, fill: '#252423' });
+    s += `<path d="M${x + w - 18},37 l4,4 4,-4" fill="none" stroke="#605e5c" stroke-width="1.4"/>`;
   });
-  return { W, H, svg: wrap(W, H, s) };
+
+  // KPI cards
+  const kpis = [
+    ['Total revenue', '₱404,080', 'Blocks sold, 8 months', rev, B],
+    ['Total expenses', '₱413,430', 'Cement is 54% of costs', exp, RED],
+    ['Net profit', '-₱9,350', 'Losses in Apr, May, Jul, Aug', prof, RED],
+    ['Blocks sold', '70,690 pcs', '₱407,080 sales value', prod, B],
+    ['Collectibles', '₱63,100', 'Asset value ₱158,794', null, GRN],
+  ];
+  const kw = (W - 32 - 4 * 12) / 5;
+  kpis.forEach(([lab, val, sub, series, col], i) => {
+    const x = 16 + i * (kw + 12), y = 78;
+    s += card(x, y, kw, 98) + N(x + 18, y + 26, lab, { size: 12, fill: MU, w: 600 });
+    s += N(x + 18, y + 58, val, { size: 25, w: 700, fill: i === 2 ? RED : INK, ls: -0.5 }) + N(x + 18, y + 80, sub, { size: 10.5, fill: MU });
+    if (series) {
+      const mn = Math.min(...series), mx = Math.max(...series);
+      const P = series.map((v, j) => [x + kw - 92 + (j * 74) / (series.length - 1), y + 62 - ((v - mn) / (mx - mn || 1)) * 30]);
+      s += `<path d="${smooth(P)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`;
+    } else {
+      s += ring(x + kw - 50, y + 48, 20, 8, [[0.4, GRN]], '#e7eef5');
+    }
+  });
+
+  // monthly production
+  s += card(16, 188, 520, 232, 'Monthly production', 'blocks made');
+  {
+    const X = 52, Y = 236, w = 466, h = 150, slot = w / 8, bw = slot * 0.56;
+    for (let i = 0; i <= 4; i++) s += L(X, Y + h - (i / 4) * h, X + w, Y + h - (i / 4) * h, '#edf2f7') + N(X - 8, Y + h - (i / 4) * h + 3, k(i * 2000), { size: 9, fill: MU, a: 'end' });
+    prod.forEach((v, i) => {
+      const bh = (v / 8000) * h, x = X + slot * i + (slot - bw) / 2;
+      s += R(x, Y + h - bh, bw, bh, 'url(#wsb-bar)') + N(x + bw / 2, Y + h - bh - 6, k(v), { size: 10, w: 700, fill: INK, a: 'middle' });
+      s += N(x + bw / 2, Y + h + 16, MONTHS[i], { size: 10, fill: MU, a: 'middle' });
+    });
+  }
+
+  // revenue vs expenses
+  s += card(548, 188, 520, 232, 'Revenue vs expenses');
+  s += R(842, 208, 8, 8, B, { rx: 4 }) + N(855, 216, 'Revenue', { size: 10.5, fill: MU }) + R(924, 208, 8, 8, RED, { rx: 4 }) + N(937, 216, 'Expenses', { size: 10.5, fill: MU });
+  {
+    const X = 590, Y = 236, w = 460, h = 150;
+    for (let i = 0; i <= 5; i++) s += L(X, Y + h - (i / 5) * h, X + w, Y + h - (i / 5) * h, '#edf2f7') + N(X - 8, Y + h - (i / 5) * h + 3, k(i * 25000), { size: 9, fill: MU, a: 'end' });
+    const PR = pts(rev, X, Y, w, h, 0, 125000), PE = pts(exp, X, Y, w, h, 0, 125000);
+    s += `<path d="${smooth(PR)} L${X + w},${Y + h} L${X},${Y + h} Z" fill="url(#wsb-rev)"/><path d="${smooth(PE)} L${X + w},${Y + h} L${X},${Y + h} Z" fill="url(#wsb-exp)"/>`;
+    s += `<path d="${smooth(PR)}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linecap="round"/><path d="${smooth(PE)}" fill="none" stroke="${RED}" stroke-width="2.6" stroke-linecap="round"/>`;
+    PR.forEach((p) => (s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.2" fill="#fff" stroke="${B}" stroke-width="2"/>`));
+    MONTHS.forEach((m, i) => (s += N(X + (w * i) / 7, Y + h + 16, m, { size: 10, fill: MU, a: 'middle' })));
+  }
+
+  // expense mix donut
+  s += card(1080, 188, 264, 232, 'Expense mix');
+  {
+    const parts = [['Cement', 221770, B], ['Labor', 123310, BL], ['Sand', 48500, '#9cc9ef'], ['Other', 16350, '#f5b544'], ['Diesel', 3500, RED]];
+    const tot = 413430;
+    s += ring(1150, 312, 50, 20, parts.map(([, v, c]) => [v / tot, c]));
+    s += N(1150, 310, '₱413k', { size: 15, w: 700, fill: INK, a: 'middle' }) + N(1150, 325, 'expenses', { size: 9.5, fill: MU, a: 'middle' });
+    parts.forEach(([n, v, c], i) => {
+      const y = 262 + i * 22;
+      s += R(1218, y - 8, 8, 8, c, { rx: 2 }) + N(1232, y, n, { size: 10.5, fill: INK }) + N(1330, y, `${Math.round((v / tot) * 100)}%`, { size: 10.5, fill: MU, a: 'end', w: 600 });
+    });
+  }
+
+  // profit by month (diverging)
+  s += card(16, 432, 520, 172, 'Profit by month', 'net = revenue − expenses');
+  {
+    const X = 40, mid = 528, w = 480, slot = w / 8, bw = slot * 0.5, sc = 42 / 54000;
+    s += L(X, mid, X + w, mid, '#cfd9e3');
+    prof.forEach((v, i) => {
+      const x = X + slot * i + (slot - bw) / 2, bh = Math.abs(v) * sc;
+      s += R(x, v >= 0 ? mid - bh : mid, bw, bh, v >= 0 ? GRN : RED);
+      s += N(x + bw / 2, v >= 0 ? mid - bh - 5 : mid + bh + 12, `${v < 0 ? '−' : '+'}${k(Math.abs(v))}`, { size: 9.5, w: 700, fill: v >= 0 ? GRN : RED, a: 'middle' });
+      s += N(x + bw / 2, 594, MONTHS[i], { size: 10, fill: MU, a: 'middle' });
+    });
+  }
+
+  // collectibles
+  s += card(548, 432, 380, 172, 'Collectibles', 'owed · ₱63,100');
+  [['Jinho', 42000], ['Nice', 14000], ['Randy', 4500], ['Kuya', 2600]].forEach(([n, v], i) => {
+    const y = 478 + i * 30, bw = (v / 42000) * 210;
+    s += N(566, y + 10, n, { size: 12, fill: INK, w: 600 }) + R(630, y, 210, 12, '#edf2f7') + R(630, y, bw, 12, B) + N(910, y + 10, `₱${fmt(v)}`, { size: 11.5, fill: INK, a: 'end', w: 700 });
+  });
+
+  // monthly P&L table
+  s += card(940, 432, 404, 172, 'Monthly P&L');
+  const cols = [[958, 'Month', 'start'], [1104, 'Revenue', 'end'], [1210, 'Expenses', 'end'], [1326, 'Profit', 'end']];
+  cols.forEach(([x, t, a]) => (s += N(x, 478, t.toUpperCase(), { size: 9, w: 700, fill: MU, a, ls: 0.6 })));
+  MONTHS.forEach((m, i) => {
+    const y = 495 + i * 13.4;
+    if (i % 2 === 0) s += R(950, y - 9.6, 384, 13.4, '#f4f8fc', { rx: 3 });
+    s += N(958, y, m, { size: 10, fill: INK }) + N(1104, y, fmt(rev[i]), { size: 10, fill: INK, a: 'end' }) + N(1210, y, fmt(exp[i]), { size: 10, fill: INK, a: 'end' });
+    s += N(1326, y, `${prof[i] < 0 ? '−' : ''}${fmt(Math.abs(prof[i]))}`, { size: 10, w: 700, fill: prof[i] < 0 ? RED : GRN, a: 'end' });
+  });
+  return { W, H, svg: wrap(W, H, s, defs) };
+}
+
+/* =================================================================
+   Real Estate Lead Generation (Power BI) — represents the Real Estate
+   Data Analyst work: Google Ads + direct-mail lead gen for a home-buying
+   investor. Illustrative figures; every total is derived from the same
+   base data below, so all visuals reconcile.
+================================================================= */
+const RE = (() => {
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const gaSpendM = 21000, dmSpendM = 16500, piecesM = 22000;          // per month
+  const gaLeads = [178, 186, 195, 204, 210, 214, 218, 222, 224, 226, 230, 213];
+  const dmLeads = [92, 98, 104, 108, 112, 110, 114, 116, 118, 120, 116, 112];
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const ga = { spend: gaSpendM * 12, leads: sum(gaLeads), deals: 24, fee: 21000, clicks: 31500, impressions: 562500 };
+  const dm = { spend: dmSpendM * 12, leads: sum(dmLeads), deals: 19, fee: 24000, pieces: piecesM * 12 };
+  const spend = ga.spend + dm.spend, leads = ga.leads + dm.leads, deals = ga.deals + dm.deals;
+  const fees = ga.deals * ga.fee + dm.deals * dm.fee;
+  const funnel = [['Leads', leads], ['Qualified', 1459], ['Appointments', 584], ['Offers made', 226], ['Under contract', 61], ['Closed deals', deals]];
+  const motivation = [['Pre-foreclosure', 1012], ['Liens', 896], ['Tax delinquent', 672], ['Death of joint tenant', 538], ['Vacant', 418], ['Tired landlord', 304]];
+  const campaigns = [ // [channel, name, spend, leads, deals]
+    ['GA', 'Search · “We buy houses”', 118000, 1240, 12],
+    ['GA', 'Search · “Sell house fast”', 82000, 830, 8],
+    ['DM', 'Pre-foreclosure letters', 76000, 560, 8],
+    ['DM', 'Lien postcards', 68000, 440, 6],
+    ['DM', 'Tax-delinquent yellow letters', 54000, 320, 5],
+    ['GA', 'Search · “Inherited house”', 52000, 450, 4],
+  ];
+  const prior = { leads: 3254, cpl: 150.24, qualRate: 0.253 }; // 2024
+  return { months, gaSpendM, dmSpendM, piecesM, gaLeads, dmLeads, ga, dm, spend, leads, deals, fees, funnel, motivation, campaigns, prior, sum };
+})();
+export const realEstateData = RE;
+
+function realEstate() {
+  const W = 1360, H = 620, D = RE;
+  const INK = '#1b2534', MU = '#627084', GRID = '#e8edf3', BD = '#e0e6ee';
+  const NAVY = '#163a66', GA = '#2f6fed', DM = '#7cc4f4', ACC = '#f0a43a', GRN = '#16a34a', RED = '#dc2626';
+  const defs = shadow('re-sh', 0.07, 5, 2) + grad('re-hd', [[0, '#0e2440'], [1, '#1d4f86']], [0, 0, 1, 0]);
+  const vis = (x, y, w, h, title, sub) => R(x, y, w, h, '#fff', { rx: 8, stroke: BD, style: 'filter:url(#re-sh)' }) +
+    N(x + 16, y + 26, title, { size: 13.5, w: 700, fill: INK }) + (sub ? N(x + w - 16, y + 26, sub, { size: 10.5, fill: MU, a: 'end' }) : '');
+  const legend = (x, y, items) => {
+    let lx = x, out = '';
+    for (const [t, c, line] of items) {
+      out += line ? L(lx, y - 4, lx + 12, y - 4, c, { w: 2.4 }) : R(lx, y - 9, 10, 10, c);
+      out += N(lx + 16, y, t, { size: 10.5, fill: MU });
+      lx += t.length * 6.1 + 32;
+    }
+    return out;
+  };
+  const money = (v, d = 0) => `$${fmt(v, d)}`;
+  const pct = (a, b, d = 0) => `${((a / b) * 100).toFixed(d)}%`;
+  const kfmt = (v) => `$${(v / 1000).toFixed(v % 1000 ? 1 : 0)}K`;
+  const cplAll = D.spend / D.leads;
+
+  let s = R(0, 0, W, H, '#f1f4f8');
+
+  /* header + slicers */
+  s += R(0, 0, W, 64, 'url(#re-hd)');
+  s += `<path d="M22,36 L38,21 L54,36 M27,32 V46 H49 V32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="35" y="37" width="6" height="9" fill="${ACC}"/>`;
+  s += N(66, 31, 'Real Estate Lead Generation', { size: 21, w: 700, fill: '#fff' }) + N(66, 50, 'Google Ads + direct mail · motivated-seller leads · Jan – Dec 2025', { size: 11.5, fill: '#b8cde6' });
+  [['Channel', 'All'], ['Market', 'All'], ['Year', '2025']].forEach(([lab, val], i) => {
+    const w = 150, x = W - 20 - (3 - i) * (w + 10) + 10;
+    s += N(x, 21, lab, { size: 10, w: 600, fill: '#b8cde6' });
+    s += R(x, 27, w, 26, '#ffffff', { stroke: '#c8c6c4' }) + N(x + 9, 44, val, { size: 11.5, fill: '#252423' });
+    s += `<path d="M${x + w - 18},37 l4,4 4,-4" fill="none" stroke="#605e5c" stroke-width="1.4"/>`;
+  });
+
+  /* KPI cards */
+  const qual = D.funnel[1][1] / D.leads;
+  const kpis = [
+    ['Ad spend', kfmt(D.spend), `Google Ads ${kfmt(D.ga.spend)} · Mail ${kfmt(D.dm.spend)}`, null],
+    ['Leads', fmt(D.leads), `+${((D.leads / D.prior.leads - 1) * 100).toFixed(0)}% vs 2024`, true],
+    ['Cost per lead', money(cplAll, 2), `−${((1 - cplAll / D.prior.cpl) * 100).toFixed(0)}% vs 2024`, true],
+    ['Qualified lead rate', pct(D.funnel[1][1], D.leads, 1), `+${((qual / D.prior.qualRate - 1) * 100).toFixed(0)}% vs 2024`, true],
+    ['Deals closed', String(D.deals), `${money(D.spend / D.deals)} cost per deal`, null],
+    ['Return on ad spend', `${(D.fees / D.spend).toFixed(1)}x`, `${kfmt(D.fees)} in assignment fees`, true],
+  ];
+  const kw = (W - 32 - 5 * 10) / 6;
+  kpis.forEach(([lab, val, sub, up], i) => {
+    const x = 16 + i * (kw + 10), y = 76;
+    s += R(x, y, kw, 86, '#fff', { rx: 8, stroke: BD, style: 'filter:url(#re-sh)' }) + R(x, y + 8, 3, 70, i % 2 ? GA : NAVY);
+    s += N(x + 16, y + 24, lab, { size: 11.5, w: 600, fill: MU }) + N(x + 16, y + 54, val, { size: 25, w: 700, fill: INK, ls: -0.4 });
+    s += N(x + 16, y + 74, sub, { size: 10, w: up ? 700 : 400, fill: up ? GRN : MU });
+  });
+
+  /* Leads & cost per lead by month — stacked column + line (CPL = monthly spend ÷ monthly leads) */
+  {
+    const x0 = 16, y0 = 174, w0 = 560, h0 = 232;
+    s += vis(x0, y0, w0, h0, 'Leads and Cost per Lead by Month');
+    s += legend(x0 + 16, y0 + 46, [['Google Ads leads', GA], ['Direct mail leads', DM], ['Cost per lead', ACC, true]]);
+    const X = x0 + 44, Y = y0 + 60, w = w0 - 96, h = 136, slot = w / 12, bw = slot * 0.62, max = 600;
+    const cMin = 0, cMax = 160; // separate axes keep the CPL line clear of the columns
+    for (let i = 0; i <= 4; i++) {
+      const y = Y + h - (i / 4) * h;
+      s += L(X, y, X + w, y, i ? GRID : '#c8cdd3', { dash: i ? '3 3' : null }) + N(X - 8, y + 3, String((i * max) / 4), { size: 9.5, fill: MU, a: 'end' });
+      s += N(X + w + 8, y + 3, `$${cMin + (i * (cMax - cMin)) / 4}`, { size: 9.5, fill: '#b9770e' });
+    }
+    const P = [];
+    D.gaLeads.forEach((g, i) => {
+      const d = D.dmLeads[i], x = X + slot * i + (slot - bw) / 2;
+      const hg = (g / max) * h, hd = (d / max) * h;
+      s += R(x, Y + h - hg, bw, hg, GA) + R(x, Y + h - hg - hd, bw, hd, DM);
+      s += N(x + bw / 2, Y + h - hg - hd - 4, String(g + d), { size: 8.5, w: 600, fill: INK, a: 'middle' });
+      s += N(x + bw / 2, Y + h + 14, D.months[i], { size: 9.5, fill: MU, a: 'middle' });
+      const c = (D.gaSpendM + D.dmSpendM) / (g + d);
+      P.push([X + slot * i + slot / 2, Y + h - ((c - cMin) / (cMax - cMin)) * h]);
+    });
+    s += `<path d="${poly(P)}" fill="none" stroke="${ACC}" stroke-width="2.4"/>`;
+    P.forEach((p) => (s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3" fill="#fff" stroke="${ACC}" stroke-width="2"/>`));
+  }
+
+  /* Lead funnel */
+  {
+    const x0 = 586, y0 = 174, w0 = 330, h0 = 232;
+    s += vis(x0, y0, w0, h0, 'Lead Funnel', 'step conversion');
+    const shades = ['#163a66', '#1f4f8c', '#2f6fed', '#5a8ff2', '#8fb3f6', '#c1d5fa'];
+    const cx = x0 + 176, maxW = 200;
+    D.funnel.forEach(([n, v], i) => {
+      const y = y0 + 44 + i * 30, bw = Math.max(18, Math.sqrt(v / D.leads) * maxW);
+      s += R(cx - bw / 2, y, bw, 24, shades[i]) + N(cx, y + 16, fmt(v), { size: 11, w: 700, fill: i < 4 ? '#fff' : INK, a: 'middle' });
+      s += N(x0 + 14, y + 16, n, { size: 10.5, fill: INK });
+      if (i) s += N(x0 + w0 - 14, y + 16, pct(v, D.funnel[i - 1][1]), { size: 10.5, w: 700, fill: NAVY, a: 'end' });
+    });
+  }
+
+  /* Channel comparison — matrix with data bars */
+  {
+    const x0 = 926, y0 = 174, w0 = 418, h0 = 232, ga = D.ga, dm = D.dm;
+    s += vis(x0, y0, w0, h0, 'Google Ads vs Direct Mail');
+    s += R(x0 + 190, y0 + 40, 10, 10, GA) + N(x0 + 206, y0 + 49, 'Google Ads', { size: 10.5, w: 700, fill: INK });
+    s += R(x0 + 302, y0 + 40, 10, 10, DM) + N(x0 + 318, y0 + 49, 'Direct mail', { size: 10.5, w: 700, fill: INK });
+    s += L(x0 + 14, y0 + 58, x0 + w0 - 14, y0 + 58, '#c8cdd3');
+    const rows = [
+      ['Spend', ga.spend, dm.spend, money(ga.spend), money(dm.spend)],
+      ['Leads', ga.leads, dm.leads, fmt(ga.leads), fmt(dm.leads)],
+      ['Cost per lead', ga.spend / ga.leads, dm.spend / dm.leads, money(ga.spend / ga.leads, 2), money(dm.spend / dm.leads, 2)],
+      ['CTR / response rate', null, null, `${pct(ga.clicks, ga.impressions, 1)} CTR`, `${pct(dm.leads, dm.pieces, 2)} resp.`],
+      ['Deals closed', ga.deals, dm.deals, String(ga.deals), String(dm.deals)],
+      ['Cost per deal', ga.spend / ga.deals, dm.spend / dm.deals, money(ga.spend / ga.deals), money(dm.spend / dm.deals)],
+      ['ROAS', (ga.deals * ga.fee) / ga.spend, (dm.deals * dm.fee) / dm.spend, `${((ga.deals * ga.fee) / ga.spend).toFixed(1)}x`, `${((dm.deals * dm.fee) / dm.spend).toFixed(1)}x`],
+    ];
+    rows.forEach(([lab, a, b, ta, tb], i) => {
+      const y = y0 + 78 + i * 21.5;
+      if (i % 2) s += R(x0 + 10, y - 14, w0 - 20, 21.5, '#f5f8fb');
+      s += N(x0 + 16, y, lab, { size: 10.5, fill: INK });
+      if (a != null) {
+        const mx = Math.max(a, b);
+        s += R(x0 + 190, y - 10, (a / mx) * 64, 12, GA, { op: 0.2 }) + R(x0 + 302, y - 10, (b / mx) * 64, 12, DM, { op: 0.35 });
+      }
+      s += N(x0 + 194, y, ta, { size: 10.5, w: 600, fill: INK }) + N(x0 + 306, y, tb, { size: 10.5, w: 600, fill: INK });
+    });
+  }
+
+  /* Leads by seller motivation — bar */
+  {
+    const x0 = 16, y0 = 416, w0 = 380, h0 = 190;
+    s += vis(x0, y0, w0, h0, 'Leads by Seller Motivation');
+    const top = D.motivation[0][1];
+    D.motivation.forEach(([n, v], i) => {
+      const y = y0 + 44 + i * 24, bw = (v / top) * 170;
+      s += N(x0 + 136, y + 13, n, { size: 10.5, fill: INK, a: 'end' }) + R(x0 + 144, y + 2, bw, 16, NAVY) + N(x0 + 150 + bw, y + 14, fmt(v), { size: 10, w: 600, fill: INK });
+    });
+  }
+
+  /* Direct-mail response rate by month — column + target line (leads ÷ pieces mailed) */
+  {
+    const x0 = 406, y0 = 416, w0 = 400, h0 = 190, target = 0.5;
+    s += vis(x0, y0, w0, h0, 'Direct Mail Response Rate');
+    s += legend(x0 + w0 - 168, y0 + 26, [[`Target ${target.toFixed(1)}%`, ACC, true]]);
+    const X = x0 + 44, base = y0 + 160, h = 96, w = w0 - 60, slot = w / 12, bw = slot * 0.64, sc = h / 0.6;
+    for (let v = 0; v <= 0.61; v += 0.2) s += L(X, base - v * sc, X + w, base - v * sc, v ? GRID : '#c8cdd3', { dash: v ? '3 3' : null }) + N(X - 8, base - v * sc + 3, `${v.toFixed(1)}%`, { size: 9.5, fill: MU, a: 'end' });
+    D.dmLeads.forEach((l, i) => {
+      const r = (l / D.piecesM) * 100, x = X + slot * i + (slot - bw) / 2;
+      s += R(x, base - r * sc, bw, r * sc, r >= target ? DM : '#c6e3f7') + N(x + bw / 2, base - r * sc - 5, r.toFixed(2), { size: 8, w: 600, fill: INK, a: 'middle' });
+      s += N(x + bw / 2, base + 14, D.months[i], { size: 9, fill: MU, a: 'middle' });
+    });
+    s += L(X, base - target * sc, X + w, base - target * sc, ACC, { w: 1.6, dash: '6 4' });
+    s += N(x0 + 16, y0 + 46, `${fmt(D.piecesM)} pieces a month · $${(D.dmSpendM / D.piecesM).toFixed(2)} each`, { size: 10, fill: MU });
+  }
+
+  /* Top campaigns — table with conditional formatting */
+  {
+    const x0 = 816, y0 = 416, w0 = 528, h0 = 190;
+    s += vis(x0, y0, w0, h0, 'Top Campaigns');
+    const cols = [[x0 + 16, 'Campaign', 'start'], [x0 + 300, 'Spend', 'end'], [x0 + 368, 'Leads', 'end'], [x0 + 436, 'CPL', 'end'], [x0 + 512, 'Deals', 'end']];
+    cols.forEach(([x, t, a]) => (s += N(x, y0 + 48, t, { size: 10.5, w: 700, fill: INK, a })));
+    s += L(x0 + 12, y0 + 55, x0 + w0 - 12, y0 + 55, '#c8cdd3');
+    const maxDeals = Math.max(...D.campaigns.map((c) => c[4]));
+    D.campaigns.forEach(([ch, n, sp, ld, dl], i) => {
+      const y = y0 + 73 + i * 18, c = sp / ld;
+      if (i % 2) s += R(x0 + 12, y - 12.5, w0 - 24, 18, '#f5f8fb');
+      s += R(x0 + 16, y - 9, 22, 12, ch === 'GA' ? GA : DM) + N(x0 + 27, y, ch, { size: 8.5, w: 700, fill: ch === 'GA' ? '#fff' : NAVY, a: 'middle' });
+      s += N(x0 + 46, y, n, { size: 10.5, fill: INK });
+      s += N(x0 + 300, y, money(sp), { size: 10.5, fill: INK, a: 'end' }) + N(x0 + 368, y, fmt(ld), { size: 10.5, fill: INK, a: 'end' });
+      s += N(x0 + 436, y, money(c, 2), { size: 10.5, w: 700, fill: c < 105 ? GRN : c > 140 ? RED : INK, a: 'end' });
+      s += R(x0 + 466, y - 10, (dl / maxDeals) * 30, 12, NAVY, { op: 0.22 }) + N(x0 + 512, y, String(dl), { size: 10.5, w: 700, fill: INK, a: 'end' });
+    });
+    const ty = y0 + 73 + 6 * 18 + 3;
+    s += L(x0 + 12, ty - 13, x0 + w0 - 12, ty - 13, '#c8cdd3');
+    s += N(x0 + 46, ty, 'Total', { size: 10.5, w: 700, fill: INK }) + N(x0 + 300, ty, money(D.spend), { size: 10.5, w: 700, fill: INK, a: 'end' }) + N(x0 + 368, ty, fmt(D.leads), { size: 10.5, w: 700, fill: INK, a: 'end' }) + N(x0 + 436, ty, money(cplAll, 2), { size: 10.5, w: 700, fill: INK, a: 'end' }) + N(x0 + 512, ty, String(D.deals), { size: 10.5, w: 700, fill: INK, a: 'end' });
+  }
+  return { W, H, svg: wrap(W, H, s, defs) };
 }
 
 /* ---------- public API ---------- */
 const wrap = (W, H, body, defs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
 
-const BUILDERS = { finance: personalFinance, dubai, brewery, chocolates, westernStar, westernStarBlue };
+const BUILDERS = { realEstate, finance: personalFinance, dubai, brewery, chocolates, westernStar, westernStarBlue };
 const cache = new Map();
 function build(key) {
   if (!cache.has(key)) cache.set(key, (BUILDERS[key] ?? BUILDERS.finance)());

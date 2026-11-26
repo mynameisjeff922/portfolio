@@ -10,7 +10,6 @@ export const profile = {
   role: 'Power BI Developer / Agentic Coding',
   // set to null to show the art-directed placeholder instead
   photo: '/portrait.jpg',
-  photoFull: '/portrait-full.jpg', // shown full screen when the photo is pressed & held
   email: 'charliejeffplacido@gmail.com',
   availability: 'Open to full-time remote or project work',
   location: 'Based in the Philippines · Works with US teams',

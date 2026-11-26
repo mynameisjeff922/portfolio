@@ -204,10 +204,6 @@ html.booted .bar { transform: scaleY(1); transition: transform 1.8s var(--ease) 
 .hold-view.on { opacity: 1; visibility: visible; }
 .hold-view > * { transform: scale(0.9); transition: transform 0.55s var(--ease); }
 .hold-view.on > * { transform: none; }
-.hold-view.is-photo img {
-  width: min(88vmin, 820px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.05), 0 40px 140px rgba(26, 140, 255, 0.3);
-}
 .hold-view.is-slide > * {
   display: block; width: auto; height: auto; max-width: min(94vw, 1600px); max-height: 90vh; border-radius: 14px; background: #fff;
   border: 1px solid rgba(120, 190, 255, 0.55);

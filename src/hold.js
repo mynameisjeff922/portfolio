@@ -6,7 +6,7 @@
 
    pressHold(el, { render, kind, onClose })
      render()  → an element to show full screen
-     kind      → 'photo' | 'slide' (styling of the full-screen view)
+     kind      → 'slide' (styling of the full-screen view)
      onClose() → cleanup (e.g. stop an animation)
    Opening/closing fires `holdview:open` / `holdview:close` on window.
 ------------------------------------------------------------------- */

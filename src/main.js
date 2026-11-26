@@ -7,7 +7,6 @@ import { icon, mark } from './icons.js';
 import { dashboardSVG } from './charts.js';
 import { sampleURL, sampleSize } from './samples.js';
 import { buildEditor } from './editor.js';
-import { pressHold } from './hold.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,15 +34,7 @@ $('[data-portrait]').innerHTML = profile.photo
        </svg>
      </div>`;
 
-// press & hold the portrait to view it full screen (release to close)
-if (profile.photo) {
-  const fig = $('.portrait');
-  fig.setAttribute('aria-label', `Portrait of ${profile.name} — press and hold to view full screen`);
-  pressHold(fig, {
-    kind: 'photo',
-    render: () => Object.assign(document.createElement('img'), { src: profile.photoFull || profile.photo, alt: `Portrait of ${profile.name}` }),
-  });
-}
+// pause smooth scrolling while a report slide is held open full screen
 addEventListener('holdview:open', () => lenis?.stop());
 addEventListener('holdview:close', () => lenis?.start());
 

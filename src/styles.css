@@ -591,8 +591,12 @@ html.booted .editor { opacity: 1; transform: none; transition: opacity 1.2s var(
   border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.86); font-size: 13.5px;
 }
 .chips .ico { width: 15px; height: 15px; }
-.chips a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-.chips a .arrow { width: 12px; height: 12px; opacity: 0.6; }
+.chips li.chip-link { padding: 0; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); color: #fff; font-weight: 600; transition: background-color 180ms ease, border-color 180ms ease; }
+.chips li.chip-link a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, #fff 45%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.chips li.chip-link .arrow { width: 13px; height: 13px; transition: transform 180ms ease; }
+.chips li.chip-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips li.chip-link:hover .arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .chips li.chip-link:hover .arrow { transform: none; } }
 
 /* apps: code + live output */
 .vz-app { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }

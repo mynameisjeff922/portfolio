@@ -171,7 +171,7 @@ $('[data-rev-stats]').innerHTML = reviewStats
           <h3>${x.title}</h3>
           <p class="more-text">${x.text}</p>
           <ul class="chips">${x.tools.map((t) => (t.href
-            ? `<li><a href="${t.href}" target="_blank" rel="noopener">${icon(t.icon)}${t.name}${icon('arrow', 'arrow')}</a></li>`
+            ? `<li class="chip-link"><a href="${t.href}" target="_blank" rel="noopener" aria-label="${t.name} (opens in a new tab)">${icon(t.icon)}${t.name}${icon('arrowUp', 'arrow')}</a></li>`
             : `<li>${icon(t.icon)}${t.name}</li>`)).join('')}</ul>
         </div>
       </article>`)

@@ -106,32 +106,33 @@ export const experience = [
 /* Two-row strip ("Reports that speak"). First half → row 1, rest → row 2. */
 export const projects = [
   { title: 'Finance Tracker — Dashboard', tag: 'Web app · Next.js + Supabase', image: '/work/finance-dashboard.webp', ratio: 1.6 },
-  { title: 'Dubai Properties', tag: 'Excel · Real estate client', sample: 'dubai' },
-  { title: 'Personal Finance Dashboard', tag: 'Power BI', sample: 'finance' },
+  { title: 'Summit Gear Co. — Retail Analytics', tag: 'Web app · Next.js + SQL Server', image: '/work/summit-gear.webp', ratio: 1920 / 968 },
+  { title: 'Western Star — Operations', tag: 'Web app · Next.js', image: '/work/western-star-web.webp', ratio: 1920 / 902 },
   { title: 'Western Star', tag: 'Power BI · Production & profit', sample: 'westernStarBlue' },
   { title: 'Real Estate Lead Generation', tag: 'Power BI · Lead sources · Sample data', sample: 'realEstate' },
-  { title: 'Finance Tracker — Insights', tag: 'Web app · Next.js + Supabase', image: '/work/finance-insights.webp', ratio: 1.6 },
+  { title: 'Dubai Properties', tag: 'Excel · Real estate client', sample: 'dubai' },
 ];
 
 /* Cards in the 3D "Selected Visuals" gallery — each is a 16:10 crop
-   [x, y, w, h] of one of your dashboards, or a screenshot. */
+   [x, y, w, h] of one of your dashboards, or a screenshot (optionally
+   cropped the same way, in the screenshot's own pixels). */
 export const visuals = [
   { title: 'Finance Tracker — Dashboard', image: '/work/finance-dashboard.webp', label: 'Next.js web app' },
-  { title: 'Booking status', sample: 'dubai', crop: [762, 2, 448, 280], label: 'Excel · Dubai Properties' },
+  { title: 'Revenue by channel', image: '/work/summit-gear.webp', crop: [1360, 455, 552, 345], label: 'Web app · Summit Gear Co.' },
   { title: 'Leads & cost per lead', sample: 'realEstate', crop: [8, 166, 576, 360], label: 'Power BI · Real estate' },
-  { title: 'Monthly income goal', sample: 'finance', crop: [1004, 66, 352, 220], label: 'Power BI · Personal Finance' },
+  { title: 'Cash flow', image: '/work/western-star-web.webp', crop: [215, 200, 512, 320], label: 'Web app · Western Star' },
   { title: 'Expense mix', sample: 'westernStarBlue', crop: [1040, 184, 320, 200], label: 'Power BI · Western Star' },
   { title: 'Monthly production', sample: 'westernStarBlue', crop: [8, 180, 536, 335], label: 'Power BI · Western Star' },
   { title: 'Finance Tracker — Insights', image: '/work/finance-insights.webp', label: 'Next.js web app' },
-  { title: 'Dubai Properties', sample: 'dubai', crop: [190, 0, 816, 510], label: 'Excel dashboard' },
+  { title: 'Summit Gear Co.', image: '/work/summit-gear.webp', crop: [0, 0, 1549, 968], label: 'Retail analytics web app' },
   { title: 'Lead funnel', sample: 'realEstate', crop: [570, 166, 370, 231.25], label: 'Power BI · Real estate' },
-  { title: 'Personal Finance', sample: 'finance', crop: [0, 0, 960, 600], label: 'Power BI dashboard' },
+  { title: 'Western Star — Operations', image: '/work/western-star-web.webp', crop: [0, 0, 1443, 902], label: 'Operations web app' },
   { title: 'Western Star overview', sample: 'westernStarBlue', crop: [368, 0, 992, 620], label: 'Power BI dashboard' },
   { title: 'Revenue vs expenses', sample: 'westernStarBlue', crop: [540, 180, 536, 335], label: 'Power BI · Western Star' },
   { title: 'Agents Office', office: true, label: 'Agentic coding · live loop' },
-  { title: 'Income per property', sample: 'dubai', crop: [762, 290, 352, 220], label: 'Excel · Dubai Properties' },
+  { title: 'Revenue by month', image: '/work/summit-gear.webp', crop: [270, 455, 720, 450], label: 'Web app · Summit Gear Co.' },
   { title: 'Real Estate Lead Generation', sample: 'realEstate', crop: [0, 0, 992, 620], label: 'Power BI · Sample data' },
-  { title: 'Income / expense trend', sample: 'finance', crop: [588, 262, 416, 260], label: 'Power BI · Personal Finance' },
+  { title: 'Who owes the most', image: '/work/western-star-web.webp', crop: [1226, 460, 672, 420], label: 'Web app · Western Star' },
   { title: 'Profit by month', sample: 'westernStarBlue', crop: [8, 285, 536, 335], label: 'Power BI · Western Star' },
 ];
 

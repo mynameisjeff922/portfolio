@@ -78,10 +78,12 @@ async function textureFor(item, renderer) {
   cv.width = 1024;
   cv.height = 640;
   const ctx = cv.getContext('2d');
-  // cover-fit (real screenshots may not be 16:10)
-  const s = Math.max(cv.width / img.naturalWidth, cv.height / img.naturalHeight);
-  const w = img.naturalWidth * s, h = img.naturalHeight * s;
-  ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+  // cover-fit (real screenshots may not be 16:10); a screenshot's `crop` is
+  // [x, y, w, h] in its own pixels, cover-fitted the same way
+  const [sx, sy, sw, sh] = item.image && item.crop ? item.crop : [0, 0, img.naturalWidth, img.naturalHeight];
+  const s = Math.max(cv.width / sw, cv.height / sh);
+  const w = sw * s, h = sh * s;
+  ctx.drawImage(img, sx, sy, sw, sh, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
   if (!item.image) URL.revokeObjectURL(src);
   const tex = new THREE.CanvasTexture(cv);
   tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());

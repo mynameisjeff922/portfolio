@@ -242,7 +242,6 @@ export const footerColumns = [
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/charlie-jeff-placido-a92b79263/' },
       { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~01bf060c00f588056f' },
       { label: 'OnlineJobs.ph', href: 'https://v2.onlinejobs.ph/jobseekers/info/2072002' },
-      { label: 'Kaggle', href: 'https://www.kaggle.com/charliejeffplacido' },
       { label: 'GitHub', href: 'https://github.com/mynameisjeff922' },
     ],
   },

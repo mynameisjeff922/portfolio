@@ -105,7 +105,6 @@ export function initGallery(section, items, { reduce = false } = {}) {
   const cardCanvas = section.querySelector('.vis-cards');
   const isSmall = matchMedia('(max-width: 760px)').matches;
   const list = isSmall ? items.slice(0, 14) : items;
-  section.querySelector('[data-vis-count]').textContent = items.length;
 
   if (!hasWebGL()) return fallback(section, items);
 

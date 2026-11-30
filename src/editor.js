@@ -141,14 +141,6 @@ export function buildEditor(root, { reduce }) {
         <span class="ed-logo">${mark()}</span>
         <span class="ed-crumb"><span data-owner>${live[0].report.name}</span> <i>/</i> <b data-file>${live[0].file}</b></span>
       </div>
-      <div class="ed-top-c">
-        <div class="ed-seg" role="presentation">
-          <span class="on">${ico('<rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 10V8m3 2V6m3 4V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>')}</span>
-          <span>${ico('<rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12M6 3v10" stroke="currentColor" stroke-width="1.3"/>')}</span>
-          <span>${ico('<rect x="1.5" y="2.5" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="9.5" y="9.5" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 4.5h2.5v5h.5" fill="none" stroke="currentColor" stroke-width="1.2"/>')}</span>
-        </div>
-        <span class="ed-zoom mono"><i>W</i> 1280px <span class="sep"></span> ${ico('<circle cx="7" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m10 10 3 3" stroke="currentColor" stroke-width="1.3"/>', 'class="z"')} 100%</span>
-      </div>
       <div class="ed-top-r">
         <span class="ed-sync"><i class="pulse"></i>Refreshed 2m ago</span>
         <span class="ed-avatars"><span>CJ</span></span>
@@ -192,13 +184,12 @@ export function buildEditor(root, { reduce }) {
           <h6>Format</h6>
           <div class="ed-prop"><span>Width</span><b>1fr</b><b>Fill</b></div>
           <div class="ed-prop"><span>Height</span><b>Auto</b><b>Fit</b></div>
-          <div class="ed-prop"><span>Theme</span><b class="wide"><i class="sw"></i>Summit</b></div>
         </div>
       </aside>
     </div>
     <div class="ed-status">
       <span class="ed-status-l mono" data-status>Page 1 of ${N}</span>
-      <span class="ed-status-r">
+      <span class="ed-status-legend">
         <span><i class="vid">${playIcon()}</i>Video walkthrough</span>
         <span class="sep"></span>
         <span>${holdIcon}Hold a report for full screen</span>

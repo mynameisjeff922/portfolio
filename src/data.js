@@ -63,7 +63,7 @@ export const experience = [
     text: 'Joined as a Power BI Developer and was promoted to IT Reports Developer within four months, as reporting moved from Power BI to web-based JavaScript reports. Maintained and extended 23 production Power BI reports across 4 workspaces — orthopedic and cardiac orders, claims, logistics and sales. Moved the reports into Azure DevOps Git (PBIP) with a feature → dev → main release flow and shipped 77 change PRs through it. Root-caused refresh failures in a ~2,200-line T-SQL model and fixed a failing Power Automate API flow.',
   },
   {
-    when: 'Nov 2023 — Sep 2025',
+    when: 'Nov 2023 — Oct 2025',
     role: 'Real Estate Data Analyst',
     org: 'Twin Home Buyer · US real estate investment · Remote',
     text: 'Tracked ad spend, cost per lead and direct-mail KPIs; cleaned property datasets of up to 2 million rows, improving lead quality by 50% and accuracy by 30%. Automated data intake with Apps Script and Make.com, and led a data-storytelling initiative for the team.',

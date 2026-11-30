@@ -60,7 +60,7 @@ export const experience = [
     when: 'Mar — Nov 2026',
     role: 'IT Reports Developer (Contract)',
     org: 'ROMTech · US medical-device company · Remote',
-    text: 'Joined as a Power BI Developer and was promoted to IT Reports Developer within two months, as reporting moved from Power BI to web-based JavaScript reports. Maintained and extended 23 production Power BI reports across 4 workspaces — orthopedic and cardiac orders, claims, logistics and sales. Moved the reports into Azure DevOps Git (PBIP) with a feature → dev → main release flow and shipped 77 change PRs through it. Root-caused refresh failures in a ~2,200-line T-SQL model and fixed a failing Power Automate API flow.',
+    text: 'Joined as a Power BI Developer and was promoted to IT Reports Developer within four months, as reporting moved from Power BI to web-based JavaScript reports. Maintained and extended 23 production Power BI reports across 4 workspaces — orthopedic and cardiac orders, claims, logistics and sales. Moved the reports into Azure DevOps Git (PBIP) with a feature → dev → main release flow and shipped 77 change PRs through it. Root-caused refresh failures in a ~2,200-line T-SQL model and fixed a failing Power Automate API flow.',
   },
   {
     when: 'Nov 2023 — Sep 2025',

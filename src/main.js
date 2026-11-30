@@ -126,7 +126,7 @@ $('[data-rev-stats]').innerHTML = reviewStats
     '<span class="k">return</span> <span class="t">&lt;BarChart</span> <span class="a">data</span>={revenue} <span class="t">/&gt;</span>;<span class="cursor"></span>',
   ];
   const bars = [['North', 0.62], ['South', 0.88], ['East', 0.74], ['West', 1], ['Online', 0.81]];
-  const flow = [['clock', 'Every Monday 7am'], ['sheets', 'Pull the sheet'], ['filter', 'Summarise'], ['mail', 'Email the team']];
+  const flow = [['crm', 'CRM export'], ['mail', 'Email trigger'], ['powerautomate', 'Clean & shape'], ['powerbi', 'Power BI & web']];
   const clips = [18, 26, 14, 22, 20];
   const caps = [10, 16, 12, 18, 14, 12];
   const wave = Array.from({ length: 64 }, (_, i) => 20 + Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 80);
@@ -149,7 +149,7 @@ $('[data-rev-stats]').innerHTML = reviewStats
       <div class="vz-flow">
         ${flow.map(([ic, label], i) => `${i ? `<i class="wire" style="--n:${i - 1}"></i>` : ''}<div class="node" style="--n:${i}"><span class="node-ico">${icon(ic)}</span><span class="node-label mono">${label}</span></div>`).join('')}
       </div>
-      <div class="vz-runlog mono"><span><i class="pulse"></i>Scenario active</span><span>Last run 07:00 · 1.2s</span></div>`,
+      <div class="vz-runlog mono"><span><i class="pulse"></i>Flow on</span><span>Last export 07:02 · reports updated</span></div>`,
     media: () => `
       <div class="vz-edit">
         <div class="vz-preview"><span class="vz-cap">Clean data, <em>clear</em> decisions.</span><span class="vz-tc mono">00:12 / 00:30</span></div>

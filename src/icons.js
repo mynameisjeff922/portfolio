@@ -37,6 +37,7 @@ const GLYPHS = {
   github: fill(siGithub),
   upwork: fill(siUpwork),
   linkedin: `<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4" ${S}/><path d="M7.6 10.6v6M7.6 7.4v.01M11.2 16.6v-6m0 2.6c0-1.6 1.1-2.6 2.6-2.6s2.6 1 2.6 2.6v3.4" ${S}/>`,
+  crm: `<circle cx="9" cy="9" r="3.2" ${S}/><path d="M3.4 19c.6-3 2.8-4.8 5.6-4.8s5 1.8 5.6 4.8M15.6 7.4h5M15.6 11h5M17.6 14.6h3" ${S}/>`,
   mail: `<rect x="2.6" y="4.6" width="18.8" height="14.8" rx="3" ${S}/><path d="m3.4 6.4 8.6 6.4 8.6-6.4" ${S}/>`,
   arrow: `<path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5" ${S}/>`,
   arrowUp: `<path d="M7 17 17 7M8.5 7H17v8.5" ${S}/>`,

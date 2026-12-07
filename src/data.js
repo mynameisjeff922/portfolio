@@ -204,7 +204,7 @@ export const reviews = [
     tags: ['Collaborative', 'Committed to Quality'],
   },
   {
-    job: 'Google Sheet Expert', dates: 'Jan 2024 – Aug 2025', badge: '19-month engagement',
+    job: 'Google Sheet Expert', dates: 'Jan 2024 – Aug 2025',
     tags: ['Google Sheets', 'Sheets Automation', 'Apps Script'],
   },
   {

@@ -88,7 +88,7 @@ export const experience = [
   },
   {
     when: 'Dec 2016 — Feb 2020',
-    role: 'Sales Manager',
+    role: 'Operations Manager',
     org: 'Western Star Enterprises · Construction supply',
     text: 'Forecast sales and expenses, managed inventory, and built the Excel reports and VBA tools behind the Western Star figures — rebuilt on this page as a Power BI report.',
   },
